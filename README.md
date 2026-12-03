@@ -358,7 +358,7 @@ The phone network has its own physics. Once you know which **SIP trunk provider*
 Pick **one tutorial and finish it before starting another**. Voice AI is unforgiving of half-built pipelines.
 
 <details>
-<summary><b>8 resources</b></summary>
+<summary><b>9 resources</b></summary>
 
 - 🟢 [Build Your First AI Voice Agent in Python (LiveKit)](https://livekit.com/blog/build-your-first-ai-voice-agent-python): End-to-end Python tutorial covering streaming, latency, and deployment.
 - 🟡 [How to Build a Real-Time Voice Agent with Pipecat (AssemblyAI)](https://www.assemblyai.com/blog/building-a-voice-agent-with-pipecat): Production-oriented walkthrough including local testing and Pipecat Cloud deployment.
@@ -368,6 +368,7 @@ Pick **one tutorial and finish it before starting another**. Voice AI is unforgi
 - 🟢 [freeCodeCamp: Build Advanced AI Agents (LiveKit, Exa, LangChain)](https://www.youtube.com/watch?v=B0TJC4lmzEM): Free 3-part video course covering interactive voice agents end-to-end.
 - 🟡 [freeCodeCamp: Build a Voice AI Agent with Open-Source Tools](https://www.freecodecamp.org/news/how-to-build-a-voice-ai-agent-using-open-source-tools/): Hands-on local stack covering open-source STT, a local LLM, and system TTS, plus the cascaded vs end-to-end tradeoff.
 - 🟢 [DeepLearning.AI: Voice for AI Agents and Applications](https://www.deeplearning.ai/courses/voice-for-ai-agents-and-applications): Free short course (June 2026) on three voice integration patterns: embedded, layered on a text agent, and voice as a callable tool.
+- 🟡 [modulate-ai/velma-browser-streaming-example](https://github.com/modulate-ai/velma-browser-streaming-example): Small JavaScript demo that streams 16 kHz PCM16 microphone audio from an AudioWorklet over a WebSocket relay for a live transcript and synthetic voice detection. Note the commercial author: it is published by Modulate and uses its Velma API.
 
 </details>
 
