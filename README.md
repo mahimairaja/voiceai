@@ -431,7 +431,7 @@ These are the **landmark papers behind the models you'll actually use**. Read th
 You can't ship what you can't measure. **Voice-agent evaluation is fundamentally probabilistic**: a single transcript can pass and fail across runs, so simulation and statistics matter more than fixed test cases.
 
 <details>
-<summary><b>13 resources</b></summary>
+<summary><b>14 resources</b></summary>
 
 - 🟢 [Coval: Voice AI Testing Platform](https://www.coval.ai/): Defines the core voice-agent metrics: TTFB, WER, resolution rate, simulated accents, and interruptions.
 - 🟢 [Coval: How to Evaluate Voice Agents (Practical Guide)](https://www.coval.ai/blog/how-to-evaluate-voice-agents-a-practical-guide-to-testing-and-quality-assurance): One of the most cited 2025 guides on probabilistic vs deterministic evaluation.
@@ -446,6 +446,7 @@ You can't ship what you can't measure. **Voice-agent evaluation is fundamentally
 - 🟡 [Cekura for Agents (MCP server)](https://www.cekura.ai/blogs/cekura-for-agents): MCP server that lets coding agents (Claude Code, Cursor, Codex) trigger and schedule voice-agent test runs.
 - 🟡 [EVA (ServiceNow)](https://github.com/ServiceNow/eva): Open-source bot-to-bot framework that scores cascaded and speech-to-speech voice agents on accuracy and experience across 213 enterprise scenarios; none of the 12 systems tested clears 0.5 on both; note the commercial author.
 - 🟡 [LiveKit Agent Simulations](https://docs.livekit.io/testing/simulations/): Runs an agent against LLM-driven simulated users that follow a scenario, in text mode on every commit or audio mode before release, and returns a pass or fail verdict with the transcript; in beta on LiveKit Cloud, note the commercial author.
+- 🟡 [How to Evaluate a Voice AI Agent on Real Calls (Evidova)](https://evidova.com/blog/voice-agent-evaluation): Post-launch guide to what Vapi and Retell report on each call and what to check yourself, from caller wait times to misheard numbers; note the commercial author.
 
 </details>
 

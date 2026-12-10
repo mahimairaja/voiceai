@@ -431,7 +431,7 @@
 不能度量就无法交付。**语音智能体评测本质上带有随机性**：同一转写在不同次运行中可能过也可能不过，因此**仿真与统计**比固定用例更重要。
 
 <details>
-<summary><b>13 项资源</b></summary>
+<summary><b>14 项资源</b></summary>
 
 - 🟢 [Coval：Voice AI Testing Platform](https://www.coval.ai/)：定义核心指标：TTFB、WER、解决率、仿真口音与打断等。
 - 🟢 [Coval：How to Evaluate Voice Agents（实用指南）](https://www.coval.ai/blog/how-to-evaluate-voice-agents-a-practical-guide-to-testing-and-quality-assurance)：2025 年常被引用的概率 vs 确定性评测指南。
@@ -446,6 +446,7 @@
 - 🟡 [Cekura for Agents（MCP server）](https://www.cekura.ai/blogs/cekura-for-agents)：MCP server，让编码智能体（Claude Code、Cursor、Codex）触发并调度语音智能体测试运行。
 - 🟡 [EVA（ServiceNow）](https://github.com/ServiceNow/eva)：开源的机器人对机器人评测框架，在 213 个企业场景中从准确性与体验两方面为级联与语音到语音智能体打分；受测的 12 个系统均未在两项上同时超过 0.5；注意作者为商业机构。
 - 🟡 [LiveKit Agent Simulations](https://docs.livekit.io/testing/simulations/)：让智能体与按场景行动的 LLM 模拟用户对话，文本模式可每次提交运行、音频模式适合发布前运行，并返回通过与否的判定及完整转写；目前在 LiveKit Cloud 上为 Beta，注意作者为商业机构。
+- 🟡 [How to Evaluate a Voice AI Agent on Real Calls（Evidova）](https://evidova.com/blog/voice-agent-evaluation)：上线后评测指南，说明 Vapi 与 Retell 每通电话会报告什么、哪些需要自行检查（从来电者等待时间到听错的数字）；注意作者为商业机构。
 
 </details>
 
