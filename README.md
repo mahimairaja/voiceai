@@ -446,7 +446,7 @@ You can't ship what you can't measure. **Voice-agent evaluation is fundamentally
 - 🟡 [Cekura for Agents (MCP server)](https://www.cekura.ai/blogs/cekura-for-agents): MCP server that lets coding agents (Claude Code, Cursor, Codex) trigger and schedule voice-agent test runs.
 - 🟡 [EVA (ServiceNow)](https://github.com/ServiceNow/eva): Open-source bot-to-bot framework that scores cascaded and speech-to-speech voice agents on accuracy and experience across 213 enterprise scenarios; none of the 12 systems tested clears 0.5 on both; note the commercial author.
 - 🟡 [LiveKit Agent Simulations](https://docs.livekit.io/testing/simulations/): Runs an agent against LLM-driven simulated users that follow a scenario, in text mode on every commit or audio mode before release, and returns a pass or fail verdict with the transcript; in beta on LiveKit Cloud, note the commercial author.
-- 🟡 [TestMu AI: Voice Agent Testing](https://www.testmuai.com/voice-agent-testing/): Sends simulated callers to an agent over web audio or real phone calls, with 200+ voices, 50+ accents, and noise presets, and scores latency, transcription accuracy, and task completion; note the commercial author.
+- 🟡 [TestMu AI Venus](https://www.testmuai.com/venus/): Research text-to-speech model built for voice agent test calls; one request sets the simulated caller's voice, accent, emotion, and in-speech sounds such as a breath or a laugh. Not publicly available yet; note the commercial author.
 
 </details>
 
