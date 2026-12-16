@@ -337,7 +337,7 @@
 | **LiveKit SIP / Pipecat** | 框架 | 把中继接入你的智能体 |
 
 <details>
-<summary><b>11 项资源</b></summary>
+<summary><b>12 项资源</b></summary>
 
 - 🟢 [Twilio Programmable Voice](https://www.twilio.com/en-us/voice)：TwiML、Voice API 与 PSTN 一站式；常见起点。
 - 🟢 [Twilio：Voice AI Assistant with OpenAI Realtime + Python](https://www.twilio.com/en-us/blog/voice-ai-assistant-openai-realtime-api-python)：分步教程，把 Twilio Media Streams 接到 LLM，对新手友好。
@@ -350,6 +350,7 @@
 - 🟡 [LiveKit SIP Trunk Setup](https://docs.livekit.io/telephony/start/sip-trunk-setup/)：将 Twilio/Telnyx/Plivo/Wavix/Sinch 中继接入 LiveKit 的实操。
 - 🟡 [OpenAI Realtime API with SIP](https://developers.openai.com/api/docs/guides/voice-sip)：把 SIP 中继直接指向 OpenAI 的 SIP 端点，通过 webhook 接听每通来电并按通话配置会话，无需媒体桥接服务器；提供欧盟端点。
 - 🟡 [Pipecat Telephony Overview](https://docs.pipecat.ai/pipecat/telephony/overview)：基于 WebSocket 的电话与基于 SIP 的呼叫控制之差异。
+- 🟡 [baresip-python](https://github.com/daily-co/baresip-python)：Python 的 asyncio SIP 客户端库，wheel 内已包含 baresip 协议栈，`pip install` 即完成安装；可注册、拨打与接听电话，并在通话与你的代码之间传递 PCM 音频，也是 Pipecat SIPTransport 底层的 SIP 层；注意作者为商业方（Daily）。
 
 </details>
 
