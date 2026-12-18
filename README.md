@@ -137,6 +137,7 @@ The frameworks below all let you wire STT, an LLM, and TTS together. **For open-
 - 🟡 [Vapi vs Pipecat vs LiveKit (AssemblyAI)](https://www.assemblyai.com/blog/vapi-vs-pipecat-vs-livekit): Architecture-focused comparison of pipeline control and transport choices.
 - 🟢 [12 Voice Agent Platforms Compared (Softcery)](https://softcery.com/lab/choosing-the-right-voice-agent-platform-in-2026): Broad 2026 market map with use-case recommendations; note the commercial author (a development agency).
 - 🟡 [Best Voice Agent Stack (Hamming AI)](https://hamming.ai/resources/best-voice-agent-stack): Buy-vs-build framework with concrete cost, latency, and time-to-launch numbers.
+- 🟡 [Cozzo Voice AI Benchmarks](https://cozzo.io/benchmarks): Dated results from scripted test phone calls to eight voice agent platforms, plus a free cost calculator; ad-supported, note the commercial author.
 
 </details>
 
@@ -154,7 +155,7 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 | **NVIDIA Parakeet (NeMo)** | Open source | Top-of-leaderboard accuracy |
 
 <details>
-<summary><b>26 resources</b></summary>
+<summary><b>27 resources</b></summary>
 
 ### Commercial APIs
 
@@ -170,6 +171,7 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 - 🟡 [Meta Muse Voice Transcribe](https://developer.meta.com/ai/models/muse-voice-transcribe/): One streaming model for ASR, diarization (20+ speakers), and endpointing across 25 languages with code-switching (September 2026); the most accurate model in the Pipecat streaming benchmark, though with slower P95 finalization.
 - 🟢 [Gemini 3.5 Transcribe](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-transcribe): Google's dedicated STT (August 2026) with a batch model and a streaming Live API model (`gemini-3.5-transcribe-live`, preview) across 85+ languages.
 - 🟢 [Mistral Voxtral Transcribe 3](https://docs.mistral.ai/studio/audio/speech-to-text/overview): Batch Small and Mini models across 50+ languages from $0.0035/min, plus the streaming `voxtral-mini-transcribe-realtime-3-0` with sub-500 ms latency (vendor figure) at $0.008/min (October 2026).
+- 🟢 [Velma Transcribe (Modulate)](https://docs.modulate.ai/quickstart): Batch and streaming speech-to-text API with diarization and emotion and accent detection.
 ### Open source
 
 - 🟢 [openai/whisper](https://github.com/openai/whisper): The original repo and the de facto starting point for any DIY ASR project.
@@ -204,7 +206,7 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 | **Chatterbox** | Open source | Cloning + emotion control |
 
 <details>
-<summary><b>21 resources</b></summary>
+<summary><b>22 resources</b></summary>
 
 ### Commercial APIs
 
@@ -217,6 +219,7 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 - 🟢 [Gandr TTS](https://gandr.ai/docs): Streaming TTS over SSE or WebSocket with 116 ms p50 time to first audio (vendor figure), six multilingual voices across 23 languages, and watermarked output; ships LiveKit Agents and Pipecat integrations.
 - 🟢 [Speechify Text-to-Speech API (Simba 3.5)](https://docs.speechify.ai/build/guides/get-started/quickstart): Streaming TTS over HTTP; `simba-3.5` covers 48 languages under one model ID, Simba 3.2 and 3.0 add SSML and emotion control, and Simba 3.2 had a 106 ms median time to first audio on Coval's independent benchmark (September 2026).
 - 🟢 [Mistral Voxtral TTS 3](https://docs.mistral.ai/studio/audio/text-to-speech/overview): Voxtral Mini TTS 3 (October 2026) with voice cloning across 35+ languages at $13 per 1M characters; Mistral's voice agent SDK, built on LiveKit, pairs it with Voxtral realtime STT.
+- 🟢 [Mira TTS (Voice Infra by miraiminds)](https://docs.miraiminds.co/v2/tts-quickstart): TTS for Hindi, English, Hinglish, and seven more Indian languages on the OpenAI speech API, plus a streaming WebSocket with 8 kHz μ-law and A-law output for phone lines and a Pipecat plugin (`pipecat-mirai`).
 - 🟢 [Artificial Analysis: TTS leaderboard](https://artificialanalysis.ai/text-to-speech/models): ELO, price, and speed comparison covering Cartesia, ElevenLabs, Google, Inworld, Rime, Hume, and open-weights models.
 - 🟡 [Best Text-to-Speech Providers in 2026 (Coval)](https://www.coval.ai/blog/best-text-to-speech-providers-in-2026-how-to-choose-%28and-why-vendor-benchmarks-lie%29/): Independent head-to-head of 14 TTS providers on latency, naturalness, and cost; note the commercial author.
 ### Open source
@@ -272,7 +275,7 @@ A voice agent's perceived intelligence is bounded by **how fast the LLM streams 
 Pure VAD is no longer enough: modern agents combine **acoustic VAD with a small semantic model** that predicts end-of-utterance from words and prosody.
 
 <details>
-<summary><b>15 resources</b></summary>
+<summary><b>16 resources</b></summary>
 
 - 🟡 [TEN VAD](https://github.com/ten-framework/ten-vad): **TEN VAD** is a real-time voice activity detection system designed for enterprise use, providing accurate frame-level speech activity detection.
 - 🟡 [TEN Turn Detection](https://github.com/ten-framework/ten-turn-detection): **TEN Turn Detection** is an advanced intelligent turn detection model designed specifically for natural and dynamic communication between humans and AI agents.
@@ -287,6 +290,7 @@ Pure VAD is no longer enough: modern agents combine **acoustic VAD with a small 
 - 🟡 [What Is Endpointing in Voice AI? (Cekura)](https://www.cekura.ai/blogs/endpointing-in-voice-ai-turn-detection): Explainer on the three-signal endpointing stack with a testing angle; note the commercial author.
 - 🟡 [Evaluating End-of-Turn Detection Models (Deepgram)](https://deepgram.com/learn/evaluating-end-of-turn-detection-models): Methodology plus a head-to-head of Flux, Pipecat Smart Turn, and LiveKit EOU; note the commercial author.
 - 🟡 [eot-bench (LiveKit)](https://github.com/livekit/eot-bench): Open, reproducible end-of-turn benchmark that scores models at real pauses under latency and false-cutoff budgets, with an Apache-2.0 dataset of real human-to-agent turns in 14 languages; note the commercial author.
+- 🟡 [DuplexJev](https://github.com/adventists-ai/duplexjev): Open-weights model that reads turn state, barge-in, and non-verbal cues straight from audio, with no transcript; ships LiveKit and Pipecat plugins; the 27B model is Apache-2.0, the 32B and 4B models are CC BY-NC 4.0; note the commercial author.
 - 🟡 [Semantic VAD (Gradium)](https://gradium.ai/blog/semantic-vad): Explainer on multi-horizon end-of-utterance prediction, with streaming inactivity probabilities every 80 ms and guidance on tuning the latency vs interruption tradeoff; note the commercial author.
 - 🟢 [ai-coustics VAD](https://developers.ai-coustics.com/): VAD bundled with real-time speech enhancement, noise suppression, and voice isolation in a single audio preprocessing SDK; useful when you want cleanup and turn-taking signals from the same component.
 
@@ -457,7 +461,7 @@ You can't ship what you can't measure. **Voice-agent evaluation is fundamentally
 Real production voice infrastructure is **the hardest unsolved problem in this space**. Read these before quoting anyone a per-minute price.
 
 <details>
-<summary><b>10 resources</b></summary>
+<summary><b>11 resources</b></summary>
 
 - 🟡 [LiveKit: Deploy and scale agents on LiveKit Cloud](https://livekit.com/blog/deploy-and-scale-agents-on-livekit-cloud/): Real-world write-up on stateful load balancing, autoscaling, and warm pools.
 - 🟡 [LiveKit: Why You Shouldn't Build Voice Agents Directly on Model APIs](https://livekit.com/blog/real-time-voice-agents-vs-model-apis): Honest breakdown of what raw model APIs don't give you.
@@ -469,6 +473,7 @@ Real production voice infrastructure is **the hardest unsolved problem in this s
 - 🟡 [Sierra: Constellation of Models](https://sierra.ai/blog/constellation-of-models): How a leading CX company composes 15+ models per agent.
 - 🟢 [LiveKit Agent Observability](https://livekit.com/products/agent-observability): Built-in tracing, transcripts, and per-stage latency for LiveKit Cloud.
 - 🟡 [LiveKit: OpenTelemetry Traces](https://docs.livekit.io/testing/observability/tracing/): Exports each agent session's spans (turns, STT/LLM/TTS stages, tool calls) to any OTLP backend, with a Langfuse walkthrough; note the commercial author.
+- 🟡 [Agnost AI](https://agnost.ai/): Production monitoring for voice agents that reads LiveKit Agents OpenTelemetry traces (plus Vapi, Retell, and Telnyx), flags failed calls and broken tool calls, and alerts in Slack; has a free tier; note the commercial author.
 
 </details>
 
@@ -477,7 +482,7 @@ Real production voice infrastructure is **the hardest unsolved problem in this s
 If you're shipping a voice agent in 2026, **disclosure and consent are no longer optional**. EU AI Act Article 50 has applied since 2 August 2026, and the FCC treats AI voices as artificial under the TCPA.
 
 <details>
-<summary><b>11 resources</b></summary>
+<summary><b>12 resources</b></summary>
 
 - 🟢 [FCC: AI-Generated Voices in Robocalls Illegal (Feb 2024)](https://www.fcc.gov/document/fcc-makes-ai-generated-voices-robocalls-illegal): The landmark TCPA ruling every U.S. voice-agent dev must read.
 - 🟡 [EU AI Act: Article 50 (Transparency for Deepfakes & AI Interactions)](https://artificialintelligenceact.eu/article/50/): Authoritative text of EU disclosure rules; the obligations have applied since 2 August 2026 (generative systems already on the market before then have until 2 December 2026 for the Article 50(2) machine-readable marking duty).
@@ -490,6 +495,7 @@ If you're shipping a voice agent in 2026, **disclosure and consent are no longer
 - 🟢 [Voice Cloning Ethics (CAMB.AI)](https://www.camb.ai/blog-post/voice-cloning-ethics-consent-deepfakes-responsible-ai-voice-use): Practical overview of consent frameworks, ELVIS Act, and EU AI Act.
 - 🟢 [What Is SynthID, and Why Is ElevenLabs Using It? (ElevenLabs Docs)](https://elevenlabs.io/docs/help-center/legal/audio-detector/what-is-synth-id-and-why-is-eleven-labs-using-it): ElevenLabs adopts Google DeepMind's inaudible SynthID watermark across generated audio and ships a free public Audio Detector.
 - 🟡 [NCLC: Top Six TCPA/Robocall Developments 2024/2025](https://library.nclc.org/article/top-six-tcparobocall-developments-20242025): Consumer-protection lens on what's actually being enforced.
+- 🟡 [Velma Deepfake Detect (Modulate)](https://www.modulate.ai/api/deepfake-detection-model): Synthetic voice detection API for batch and streaming audio; ranked first on Hugging Face's Speech Deepfake Arena; note the commercial author.
 
 </details>
 
