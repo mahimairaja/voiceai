@@ -106,7 +106,7 @@
 | **OpenAI Realtime / GPT-Live / Gemini Live** | 实时 API | 语音到语音 |
 
 <details>
-<summary><b>20 项资源</b></summary>
+<summary><b>21 项资源</b></summary>
 
 ### 开源框架
 
@@ -136,6 +136,7 @@
 - 🟡 [Vapi vs Pipecat vs LiveKit（AssemblyAI）](https://www.assemblyai.com/blog/vapi-vs-pipecat-vs-livekit)：从架构视角对比流水线控制与传输选型。
 - 🟢 [12 Voice Agent Platforms Compared（Softcery）](https://softcery.com/lab/choosing-the-right-voice-agent-platform-in-2026)：覆盖面广的 2026 年市场地图与场景建议；注意作者为商业机构（开发服务商）。
 - 🟡 [Best Voice Agent Stack（Hamming AI）](https://hamming.ai/resources/best-voice-agent-stack)：自研 vs 采购框架，含具体成本、延迟与上线周期数字。
+- 🟡 [Cozzo Voice AI Benchmarks](https://cozzo.io/benchmarks)：对八个语音智能体平台拨打脚本化测试电话并注明日期的实测结果，另附免费成本计算器；含广告，注意作者为商业方。
 
 </details>
 
@@ -153,7 +154,7 @@
 | **NVIDIA Parakeet（NeMo）** | 开源 | 榜单前列准确率 |
 
 <details>
-<summary><b>26 项资源</b></summary>
+<summary><b>27 项资源</b></summary>
 
 ### 商业 API
 
@@ -169,6 +170,7 @@
 - 🟡 [Meta Muse Voice Transcribe](https://developer.meta.com/ai/models/muse-voice-transcribe/)：单个流式模型同时完成 ASR、说话人分离（20+ 人）与端点检测，覆盖 25 种语言并支持混说（2026 年 9 月）；在 Pipecat 流式基准中准确率最高，但 P95 最终化时延较慢。
 - 🟢 [Gemini 3.5 Transcribe](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-transcribe)：Google 专用 STT（2026 年 8 月），提供批处理模型与流式 Live API 模型（`gemini-3.5-transcribe-live`，预览版），覆盖 85+ 种语言。
 - 🟢 [Mistral Voxtral Transcribe 3](https://docs.mistral.ai/studio/audio/speech-to-text/overview)：批处理 Small 与 Mini 模型覆盖 50+ 种语言，最低 $0.0035/分钟；另有流式模型 `voxtral-mini-transcribe-realtime-3-0`，延迟低于 500 ms（厂商数据），价格 $0.008/分钟（2026 年 10 月）。
+- 🟢 [Velma Transcribe（Modulate）](https://docs.modulate.ai/quickstart)：支持批量与流式的语音转文字 API，内置说话人分离、情绪与口音检测。
 ### 开源
 
 - 🟢 [openai/whisper](https://github.com/openai/whisper)：原仓库与 DIY ASR 的事实起点。
@@ -203,7 +205,7 @@
 | **Chatterbox** | 开源 | 克隆 + 情感控制 |
 
 <details>
-<summary><b>21 项资源</b></summary>
+<summary><b>23 项资源</b></summary>
 
 ### 商业 API
 
@@ -216,6 +218,7 @@
 - 🟢 [Gandr TTS](https://gandr.ai/docs)：通过 SSE 或 WebSocket 提供流式 TTS，P50 首音频延迟 116 ms（厂商数据），六种多语种音色覆盖 23 种语言，输出带水印；提供 LiveKit Agents 与 Pipecat 集成。
 - 🟢 [Speechify Text-to-Speech API（Simba 3.5）](https://docs.speechify.ai/build/guides/get-started/quickstart)：基于 HTTP 的流式 TTS；`simba-3.5` 以一个模型 ID 覆盖 48 种语言，Simba 3.2 与 3.0 支持 SSML 与情感控制，Simba 3.2 在 Coval 独立基准中首音频中位延迟为 106 ms（2026 年 9 月）。
 - 🟢 [Mistral Voxtral TTS 3](https://docs.mistral.ai/studio/audio/text-to-speech/overview)：Voxtral Mini TTS 3（2026 年 10 月）支持声音克隆，覆盖 35+ 种语言，价格为每 100 万字符 $13；Mistral 基于 LiveKit 的语音智能体 SDK 将其与 Voxtral 实时 STT 组合使用。
+- 🟢 [Mira TTS（Voice Infra by miraiminds）](https://docs.miraiminds.co/v2/tts-quickstart)：支持印地语、英语、Hinglish 及另外七种印度语言的 TTS，兼容 OpenAI 语音 API，另有流式 WebSocket，可输出适用于电话线路的 8 kHz μ-law 与 A-law 音频，并提供 Pipecat 插件（`pipecat-mirai`）。
 - 🟢 [Artificial Analysis：TTS 榜单](https://artificialanalysis.ai/text-to-speech/models)：ELO、价格与速度对比，含 Cartesia、ElevenLabs、Google、Inworld、Rime、Hume 与开放权重模型。
 - 🟡 [Best Text-to-Speech Providers in 2026（Coval）](https://www.coval.ai/blog/best-text-to-speech-providers-in-2026-how-to-choose-%28and-why-vendor-benchmarks-lie%29/)：对 14 家 TTS 供应商在延迟、自然度与成本上的独立横评；注意作者为商业方。
 ### 开源
@@ -228,6 +231,7 @@
 - 🟡 [Orpheus-TTS](https://github.com/canopyai/Orpheus-TTS)：基于 Llama-3B 的带情感 TTS，流式时延约 200 ms，支持情感标签。
 - 🔴 [Sesame CSM（sesame/csm-1b）](https://huggingface.co/sesame/csm-1b)：对话向、上下文感知的多说话人 TTS，Llama 骨干 + Mimi 编解码；可在 HF Transformers 中原生运行。
 - 🟡 [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS)：Qwen 团队的 Apache-2.0 开放权重 TTS，支持 10 种语言的流式输出。
+- 🟢 [LinnetTTS](https://github.com/VoxRT/LinnetTTS)：支持语音克隆的流式端侧英语 TTS（41M 参数），可在手机与 Raspberry Pi Zero 2 W 上运行；运行时为 Apache-2.0，但用于 TTS 服务或语音克隆需购买权重授权；注意作者为商业机构。
 ### 流式与伦理
 
 - 🟡 [Streaming TTS for Low-Latency Agents（Picovoice）](https://picovoice.ai/blog/streaming-text-to-speech-for-ai-agents/)：清晰区分单流、输出流式与双流 TTS。
@@ -271,8 +275,10 @@
 **仅靠传统 VAD 已不够**：现代方案往往把**声学 VAD**与预测话末的**小型语义模型**（结合用词与韵律）结合起来。
 
 <details>
-<summary><b>13 项资源</b></summary>
+<summary><b>16 项资源</b></summary>
 
+- 🟡 [TEN VAD](https://github.com/ten-framework/ten-vad)：面向实时语音智能体的低延迟逐帧语音活动检测模型；由声网支持，请查看许可条款。
+- 🟡 [TEN Turn Detection](https://github.com/ten-framework/ten-turn-detection)：预测说话人何时说完一轮的模型，让与语音智能体的对话更自然；由声网支持，请查看许可条款。
 - 🟢 [Silero VAD](https://github.com/snakers4/silero-vad)：MIT 许可的预训练 VAD；CPU 上每个音频处理块可低至 1 ms 以内。LiveKit 与 Pipecat 中的事实标准。
 - 🟡 [LiveKit Turn Detector v1.0](https://livekit.com/blog/solving-end-of-turn-detection)：音频原生的话末检测模型（语义 + 声学融合，无需转写），覆盖 14 种语言；现为 LiveKit 默认。
 - 🟡 [Deepgram Flux](https://deepgram.com/learn/fluxing-conversational-state-and-speech-to-text)：内置话末检测的一体化对话式 STT（英文话末检测中位数 <300 ms；Flux Multilingual 新增 10 种语言并支持通话中切换），与 Deepgram 的 Voice Agent API 集成；把 STT 与话轮检测合并到单个模型中。
@@ -284,6 +290,7 @@
 - 🟡 [What Is Endpointing in Voice AI?（Cekura）](https://www.cekura.ai/blogs/endpointing-in-voice-ai-turn-detection)：讲解「三信号」话末检测栈，并带测试视角；注意作者为商业方。
 - 🟡 [Evaluating End-of-Turn Detection Models（Deepgram）](https://deepgram.com/learn/evaluating-end-of-turn-detection-models)：方法论，并对 Flux、Pipecat Smart Turn 与 LiveKit EOU 做正面对比；注意作者为商业方。
 - 🟡 [eot-bench（LiveKit）](https://github.com/livekit/eot-bench)：开放、可复现的话末检测基准，在真实停顿处按延迟与误截断预算为模型打分，并附 14 种语言真实人机对话轮次的 Apache-2.0 数据集；注意作者为商业机构。
+- 🟡 [DuplexJev](https://github.com/adventists-ai/duplexjev)：开放权重模型，直接从音频读出话轮状态、插话与非语言声音，无需转写；提供 LiveKit 与 Pipecat 插件；27B 模型为 Apache-2.0，32B 与 4B 模型为 CC BY-NC 4.0；注意作者为商业机构。
 - 🟡 [Semantic VAD（Gradium）](https://gradium.ai/blog/semantic-vad)：讲解多时域话末预测：每 80 ms 输出一次流式静默概率，并给出延迟与抢话之间的调参建议；注意作者为商业方。
 - 🟢 [ai-coustics VAD](https://developers.ai-coustics.com/)：与实时语音增强、降噪与人声分离打包在同一个音频预处理 SDK 中的 VAD；当你需要同一个组件同时给出清洁后的音频与话轮信号时尤其合适。
 
@@ -454,7 +461,7 @@
 语音智能体的生产级基础设施**仍是本领域最难且未完全标准化的问题**。在给人报「每分钟多少钱」之前，建议先读这些。
 
 <details>
-<summary><b>10 项资源</b></summary>
+<summary><b>11 项资源</b></summary>
 
 - 🟡 [LiveKit：Deploy and scale agents on LiveKit Cloud](https://livekit.com/blog/deploy-and-scale-agents-on-livekit-cloud/)：有状态负载均衡、自动扩缩与预热池等实战经验。
 - 🟡 [LiveKit：Why You Shouldn't Build Voice Agents Directly on Model APIs](https://livekit.com/blog/real-time-voice-agents-vs-model-apis)：坦率说明「裸调模型 API」缺什么。
@@ -466,6 +473,7 @@
 - 🟡 [Sierra：Constellation of Models](https://sierra.ai/blog/constellation-of-models)：领先客户体验（CX）公司如何在单个语音智能体里组合 15+ 模型。
 - 🟢 [LiveKit Agent Observability](https://livekit.com/products/agent-observability)：LiveKit Cloud 内置追踪、转写与各阶段延迟。
 - 🟡 [LiveKit：OpenTelemetry Traces](https://docs.livekit.io/testing/observability/tracing/)：把每个智能体会话的 span（话轮、STT/LLM/TTS 各阶段、工具调用）导出到任意 OTLP 后端，附 Langfuse 示例；注意作者为商业机构。
+- 🟡 [Agnost AI](https://agnost.ai/)：面向语音智能体的生产环境监控，读取 LiveKit Agents 的 OpenTelemetry 追踪（另支持 Vapi、Retell 与 Telnyx），标记失败通话与出错的工具调用，并在 Slack 中告警；提供免费套餐；注意作者为商业机构。
 
 </details>
 
@@ -474,7 +482,7 @@
 若在 2026 年对外发布语音智能体，**披露与同意已不再是可选项**。欧盟《人工智能法》Article 50 自 2026 年 8 月 2 日起适用，FCC 也已将 AI 语音认定为 TCPA 下的人工语音。
 
 <details>
-<summary><b>11 项资源</b></summary>
+<summary><b>12 项资源</b></summary>
 
 - 🟢 [FCC：AI-Generated Voices in Robocalls Illegal（2024 年 2 月）](https://www.fcc.gov/document/fcc-makes-ai-generated-voices-robocalls-illegal)：TCPA 里程碑裁定，美国语音智能体开发者应读。
 - 🟡 [EU AI Act：Article 50（深度伪造与 AI 交互的透明度）](https://artificialintelligenceact.eu/article/50/)：欧盟披露规则权威条文；相关义务自 2026 年 8 月 2 日起适用（在此之前已上市的生成式系统，其 Article 50(2) 机器可读标识义务可延至 2026 年 12 月 2 日）。
@@ -487,6 +495,7 @@
 - 🟢 [Voice Cloning Ethics（CAMB.AI）](https://www.camb.ai/blog-post/voice-cloning-ethics-consent-deepfakes-responsible-ai-voice-use)：同意框架、ELVIS 法案与欧盟 AI 法的实践概览。
 - 🟢 [What Is SynthID, and Why Is ElevenLabs Using It?（ElevenLabs 文档）](https://elevenlabs.io/docs/help-center/legal/audio-detector/what-is-synth-id-and-why-is-eleven-labs-using-it)：ElevenLabs 在其生成音频中全面采用 Google DeepMind 的不可听 SynthID 水印，并推出免费公开的 Audio Detector。
 - 🟡 [NCLC：Top Six TCPA/Robocall Developments 2024/2025](https://library.nclc.org/article/top-six-tcparobocall-developments-20242025)：消费者保护视角看实际执法重点。
+- 🟡 [Velma Deepfake Detect（Modulate）](https://www.modulate.ai/api/deepfake-detection-model)：面向批量与流式音频的合成语音检测 API，在 Hugging Face Speech Deepfake Arena 排名第一；注意作者为商业机构。
 
 </details>
 
