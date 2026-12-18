@@ -82,6 +82,14 @@ The README you're reading collects the field's best free resources. The book is 
 
 Start here. These resources establish the **mental model of the voice agent pipeline** and the latency budget you'll fight for the rest of your career.
 
+Voice agents are built in one of **three architectures**. Most production agents still run a cascaded pipeline; the newest realtime models use the third.
+
+| Architecture | How it works | Trade-off |
+|------|------|------|
+| **Cascaded pipeline** | Streaming STT, then an LLM, then streaming TTS | Most control and vendor choice; latency adds up at each hop |
+| **Speech-to-speech** | One model hears audio and speaks back | Lowest latency and keeps tone of voice; less control and harder to debug |
+| **Duplex front-end + backend** | A fast full-duplex voice model stays on the call and hands reasoning and tool calls to a larger model | Keeps talking while work runs in the background (for example GPT-Live); newest and least mature |
+
 <details>
 <summary><b>6 resources</b></summary>
 
@@ -96,7 +104,7 @@ Start here. These resources establish the **mental model of the voice agent pipe
 
 ## 🧩 2. Frameworks and orchestration platforms
 
-The frameworks below all let you wire STT, an LLM, and TTS together. **For open-source production work, LiveKit Agents and Pipecat are the two safest bets**; for managed dashboards, Vapi, Retell, and Bland win on time-to-first-call.
+The frameworks below all let you wire STT, an LLM, and TTS together. **For open-source production work, LiveKit Agents and Pipecat are the two safest bets**; for managed dashboards, Vapi, Retell, and Bland win on time-to-first-call. The **OpenAI Realtime API has also become a shared interface**: ElevenLabs, ThunderPhone, and PolyAI offer compatible endpoints, so switching speech-to-speech providers often means changing only the endpoint and key.
 
 | Pick | Type | Best for |
 |------|------|----------|
