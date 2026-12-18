@@ -106,7 +106,7 @@
 | **OpenAI Realtime / GPT-Live / Gemini Live** | 实时 API | 语音到语音 |
 
 <details>
-<summary><b>20 项资源</b></summary>
+<summary><b>21 项资源</b></summary>
 
 ### 开源框架
 
@@ -136,6 +136,7 @@
 - 🟡 [Vapi vs Pipecat vs LiveKit（AssemblyAI）](https://www.assemblyai.com/blog/vapi-vs-pipecat-vs-livekit)：从架构视角对比流水线控制与传输选型。
 - 🟢 [12 Voice Agent Platforms Compared（Softcery）](https://softcery.com/lab/choosing-the-right-voice-agent-platform-in-2026)：覆盖面广的 2026 年市场地图与场景建议；注意作者为商业机构（开发服务商）。
 - 🟡 [Best Voice Agent Stack（Hamming AI）](https://hamming.ai/resources/best-voice-agent-stack)：自研 vs 采购框架，含具体成本、延迟与上线周期数字。
+- 🟡 [Cozzo Voice AI Benchmarks](https://cozzo.io/benchmarks)：对八个语音智能体平台拨打脚本化测试电话并注明日期的实测结果，另附免费成本计算器；含广告，注意作者为商业方。
 
 </details>
 
@@ -216,7 +217,7 @@
 - 🟢 [Gandr TTS](https://gandr.ai/docs)：通过 SSE 或 WebSocket 提供流式 TTS，P50 首音频延迟 116 ms（厂商数据），六种多语种音色覆盖 23 种语言，输出带水印；提供 LiveKit Agents 与 Pipecat 集成。
 - 🟢 [Speechify Text-to-Speech API（Simba 3.5）](https://docs.speechify.ai/build/guides/get-started/quickstart)：基于 HTTP 的流式 TTS；`simba-3.5` 以一个模型 ID 覆盖 48 种语言，Simba 3.2 与 3.0 支持 SSML 与情感控制，Simba 3.2 在 Coval 独立基准中首音频中位延迟为 106 ms（2026 年 9 月）。
 - 🟢 [Mistral Voxtral TTS 3](https://docs.mistral.ai/studio/audio/text-to-speech/overview)：Voxtral Mini TTS 3（2026 年 10 月）支持声音克隆，覆盖 35+ 种语言，价格为每 100 万字符 $13；Mistral 基于 LiveKit 的语音智能体 SDK 将其与 Voxtral 实时 STT 组合使用。
-- 🟢 [Mira TTS（Voice Infra by miraiminds）](https://docs.miraiminds.co/v2/tts-quickstart)：支持印地语、英语、古吉拉特语、马拉地语、孟加拉语、泰米尔语、泰卢固语、卡纳达语、马拉雅拉姆语与 Hinglish 的 TTS，兼容 OpenAI `POST /v1/audio/speech` 协议，另有流式 WebSocket；可输出适用于电话线路的 8 kHz μ-law 与 A-law 音频，并提供 Pipecat 集成（`pipecat-mirai`）；价格为每 1,000 字符 ₹1.80（不含 GST）。同一个 API key 也可调用其语音 AI 智能体：大批量 ₹1/分钟起（每月 ₹1,50,000 承诺），按需付费 ₹5/分钟。
+- 🟢 [Mira TTS（Voice Infra by miraiminds）](https://docs.miraiminds.co/v2/tts-quickstart)：支持印地语、英语、Hinglish 及另外七种印度语言的 TTS，兼容 OpenAI 语音 API，另有流式 WebSocket，可输出适用于电话线路的 8 kHz μ-law 与 A-law 音频，并提供 Pipecat 插件（`pipecat-mirai`）。
 - 🟢 [Artificial Analysis：TTS 榜单](https://artificialanalysis.ai/text-to-speech/models)：ELO、价格与速度对比，含 Cartesia、ElevenLabs、Google、Inworld、Rime、Hume 与开放权重模型。
 - 🟡 [Best Text-to-Speech Providers in 2026（Coval）](https://www.coval.ai/blog/best-text-to-speech-providers-in-2026-how-to-choose-%28and-why-vendor-benchmarks-lie%29/)：对 14 家 TTS 供应商在延迟、自然度与成本上的独立横评；注意作者为商业方。
 ### 开源
@@ -285,7 +286,7 @@
 - 🟡 [What Is Endpointing in Voice AI?（Cekura）](https://www.cekura.ai/blogs/endpointing-in-voice-ai-turn-detection)：讲解「三信号」话末检测栈，并带测试视角；注意作者为商业方。
 - 🟡 [Evaluating End-of-Turn Detection Models（Deepgram）](https://deepgram.com/learn/evaluating-end-of-turn-detection-models)：方法论，并对 Flux、Pipecat Smart Turn 与 LiveKit EOU 做正面对比；注意作者为商业方。
 - 🟡 [eot-bench（LiveKit）](https://github.com/livekit/eot-bench)：开放、可复现的话末检测基准，在真实停顿处按延迟与误截断预算为模型打分，并附 14 种语言真实人机对话轮次的 Apache-2.0 数据集；注意作者为商业机构。
-- 🟡 [DuplexJev](https://github.com/adventists-ai/duplexjev)：开放权重的语音大模型决策模型，一次前向直接从音频读出话轮状态（说完了 / 还在说 / 附和 / 稍等）、插话、情绪和非语言声音，无需转写；提供 LiveKit 与 Pipecat 插件（`livekit-plugins-duplexjev`、`pipecat-duplexjev`）；模型权重为 CC BY-NC 4.0（仅限非商业用途，以各检查点模型卡为准）；注意作者为商业机构。
+- 🟡 [DuplexJev](https://github.com/adventists-ai/duplexjev)：开放权重模型，直接从音频读出话轮状态、插话与非语言声音，无需转写；提供 LiveKit 与 Pipecat 插件；27B 模型为 Apache-2.0，32B 与 4B 模型为 CC BY-NC 4.0；注意作者为商业机构。
 - 🟡 [Semantic VAD（Gradium）](https://gradium.ai/blog/semantic-vad)：讲解多时域话末预测：每 80 ms 输出一次流式静默概率，并给出延迟与抢话之间的调参建议；注意作者为商业方。
 - 🟢 [ai-coustics VAD](https://developers.ai-coustics.com/)：与实时语音增强、降噪与人声分离打包在同一个音频预处理 SDK 中的 VAD；当你需要同一个组件同时给出清洁后的音频与话轮信号时尤其合适。
 

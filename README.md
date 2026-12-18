@@ -106,7 +106,7 @@ The frameworks below all let you wire STT, an LLM, and TTS together. **For open-
 | **OpenAI Realtime / GPT-Live / Gemini Live** | Realtime API | Speech-to-speech |
 
 <details>
-<summary><b>20 resources</b></summary>
+<summary><b>21 resources</b></summary>
 
 ### Open-source frameworks
 
@@ -136,6 +136,7 @@ The frameworks below all let you wire STT, an LLM, and TTS together. **For open-
 - 🟡 [Vapi vs Pipecat vs LiveKit (AssemblyAI)](https://www.assemblyai.com/blog/vapi-vs-pipecat-vs-livekit): Architecture-focused comparison of pipeline control and transport choices.
 - 🟢 [12 Voice Agent Platforms Compared (Softcery)](https://softcery.com/lab/choosing-the-right-voice-agent-platform-in-2026): Broad 2026 market map with use-case recommendations; note the commercial author (a development agency).
 - 🟡 [Best Voice Agent Stack (Hamming AI)](https://hamming.ai/resources/best-voice-agent-stack): Buy-vs-build framework with concrete cost, latency, and time-to-launch numbers.
+- 🟡 [Cozzo Voice AI Benchmarks](https://cozzo.io/benchmarks): Dated results from scripted test phone calls to eight voice agent platforms, plus a free cost calculator; ad-supported, note the commercial author.
 
 </details>
 
@@ -216,7 +217,7 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 - 🟢 [Gandr TTS](https://gandr.ai/docs): Streaming TTS over SSE or WebSocket with 116 ms p50 time to first audio (vendor figure), six multilingual voices across 23 languages, and watermarked output; ships LiveKit Agents and Pipecat integrations.
 - 🟢 [Speechify Text-to-Speech API (Simba 3.5)](https://docs.speechify.ai/build/guides/get-started/quickstart): Streaming TTS over HTTP; `simba-3.5` covers 48 languages under one model ID, Simba 3.2 and 3.0 add SSML and emotion control, and Simba 3.2 had a 106 ms median time to first audio on Coval's independent benchmark (September 2026).
 - 🟢 [Mistral Voxtral TTS 3](https://docs.mistral.ai/studio/audio/text-to-speech/overview): Voxtral Mini TTS 3 (October 2026) with voice cloning across 35+ languages at $13 per 1M characters; Mistral's voice agent SDK, built on LiveKit, pairs it with Voxtral realtime STT.
-- 🟢 [Mira TTS (Voice Infra by miraiminds)](https://docs.miraiminds.co/v2/tts-quickstart): TTS for Hindi, English, Gujarati, Marathi, Bengali, Tamil, Telugu, Kannada, Malayalam, and Hinglish on OpenAI's `POST /v1/audio/speech` protocol plus a streaming WebSocket, with 8 kHz μ-law and A-law output for phone lines and a Pipecat integration (`pipecat-mirai`); ₹1.80 per 1,000 characters before GST. The same API key runs its voice AI agents, from ₹1/min at volume (₹1,50,000/month commitment); ₹5/min pay as you go.
+- 🟢 [Mira TTS (Voice Infra by miraiminds)](https://docs.miraiminds.co/v2/tts-quickstart): TTS for Hindi, English, Hinglish, and seven more Indian languages on the OpenAI speech API, plus a streaming WebSocket with 8 kHz μ-law and A-law output for phone lines and a Pipecat plugin (`pipecat-mirai`).
 - 🟢 [Artificial Analysis: TTS leaderboard](https://artificialanalysis.ai/text-to-speech/models): ELO, price, and speed comparison covering Cartesia, ElevenLabs, Google, Inworld, Rime, Hume, and open-weights models.
 - 🟡 [Best Text-to-Speech Providers in 2026 (Coval)](https://www.coval.ai/blog/best-text-to-speech-providers-in-2026-how-to-choose-%28and-why-vendor-benchmarks-lie%29/): Independent head-to-head of 14 TTS providers on latency, naturalness, and cost; note the commercial author.
 ### Open source
@@ -285,7 +286,7 @@ Pure VAD is no longer enough: modern agents combine **acoustic VAD with a small 
 - 🟡 [What Is Endpointing in Voice AI? (Cekura)](https://www.cekura.ai/blogs/endpointing-in-voice-ai-turn-detection): Explainer on the three-signal endpointing stack with a testing angle; note the commercial author.
 - 🟡 [Evaluating End-of-Turn Detection Models (Deepgram)](https://deepgram.com/learn/evaluating-end-of-turn-detection-models): Methodology plus a head-to-head of Flux, Pipecat Smart Turn, and LiveKit EOU; note the commercial author.
 - 🟡 [eot-bench (LiveKit)](https://github.com/livekit/eot-bench): Open, reproducible end-of-turn benchmark that scores models at real pauses under latency and false-cutoff budgets, with an Apache-2.0 dataset of real human-to-agent turns in 14 languages; note the commercial author.
-- 🟡 [DuplexJev](https://github.com/adventists-ai/duplexjev): Open-weights speech-LLM decision model that reads turn state (finished / still talking / backchannel / "hold on"), barge-in, emotion and non-verbal sounds straight from the audio in one forward pass, with no transcript; ships LiveKit and Pipecat plugins (`livekit-plugins-duplexjev`, `pipecat-duplexjev`); model weights are CC BY-NC 4.0 (non-commercial; check each checkpoint's model card); note the commercial author.
+- 🟡 [DuplexJev](https://github.com/adventists-ai/duplexjev): Open-weights model that reads turn state, barge-in, and non-verbal cues straight from audio, with no transcript; ships LiveKit and Pipecat plugins; the 27B model is Apache-2.0, the 32B and 4B models are CC BY-NC 4.0; note the commercial author.
 - 🟡 [Semantic VAD (Gradium)](https://gradium.ai/blog/semantic-vad): Explainer on multi-horizon end-of-utterance prediction, with streaming inactivity probabilities every 80 ms and guidance on tuning the latency vs interruption tradeoff; note the commercial author.
 - 🟢 [ai-coustics VAD](https://developers.ai-coustics.com/): VAD bundled with real-time speech enhancement, noise suppression, and voice isolation in a single audio preprocessing SDK; useful when you want cleanup and turn-taking signals from the same component.
 
