@@ -274,8 +274,10 @@ A voice agent's perceived intelligence is bounded by **how fast the LLM streams 
 Pure VAD is no longer enough: modern agents combine **acoustic VAD with a small semantic model** that predicts end-of-utterance from words and prosody.
 
 <details>
-<summary><b>14 resources</b></summary>
+<summary><b>16 resources</b></summary>
 
+- 🟡 [TEN VAD](https://github.com/ten-framework/ten-vad): Low-latency frame-level voice activity detection model for real-time voice agents; backed by Agora, check the license terms.
+- 🟡 [TEN Turn Detection](https://github.com/ten-framework/ten-turn-detection): Model that predicts when a speaker has finished their turn, for natural back-and-forth with voice agents; backed by Agora, check the license terms.
 - 🟢 [Silero VAD](https://github.com/snakers4/silero-vad): MIT-licensed pre-trained VAD; <1 ms per chunk on CPU. The de facto VAD inside LiveKit and Pipecat.
 - 🟡 [LiveKit Turn Detector v1.0](https://livekit.com/blog/solving-end-of-turn-detection): Audio-native end-of-turn model (fused semantic + acoustic, no transcript) across 14 languages; now the LiveKit default.
 - 🟡 [Deepgram Flux](https://deepgram.com/learn/fluxing-conversational-state-and-speech-to-text): All-in-one conversational STT with built-in end-of-turn detection (English median EOT <300 ms; Flux Multilingual adds 10 languages with mid-call switching), integrated with Deepgram's Voice Agent API; collapses STT and turn detection into a single model.

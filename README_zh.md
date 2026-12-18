@@ -274,8 +274,10 @@
 **仅靠传统 VAD 已不够**：现代方案往往把**声学 VAD**与预测话末的**小型语义模型**（结合用词与韵律）结合起来。
 
 <details>
-<summary><b>14 项资源</b></summary>
+<summary><b>16 项资源</b></summary>
 
+- 🟡 [TEN VAD](https://github.com/ten-framework/ten-vad)：面向实时语音智能体的低延迟逐帧语音活动检测模型；由声网支持，请查看许可条款。
+- 🟡 [TEN Turn Detection](https://github.com/ten-framework/ten-turn-detection)：预测说话人何时说完一轮的模型，让与语音智能体的对话更自然；由声网支持，请查看许可条款。
 - 🟢 [Silero VAD](https://github.com/snakers4/silero-vad)：MIT 许可的预训练 VAD；CPU 上每个音频处理块可低至 1 ms 以内。LiveKit 与 Pipecat 中的事实标准。
 - 🟡 [LiveKit Turn Detector v1.0](https://livekit.com/blog/solving-end-of-turn-detection)：音频原生的话末检测模型（语义 + 声学融合，无需转写），覆盖 14 种语言；现为 LiveKit 默认。
 - 🟡 [Deepgram Flux](https://deepgram.com/learn/fluxing-conversational-state-and-speech-to-text)：内置话末检测的一体化对话式 STT（英文话末检测中位数 <300 ms；Flux Multilingual 新增 10 种语言并支持通话中切换），与 Deepgram 的 Voice Agent API 集成；把 STT 与话轮检测合并到单个模型中。
