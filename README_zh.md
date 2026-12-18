@@ -154,7 +154,7 @@
 | **NVIDIA Parakeet（NeMo）** | 开源 | 榜单前列准确率 |
 
 <details>
-<summary><b>27 项资源</b></summary>
+<summary><b>28 项资源</b></summary>
 
 ### 商业 API
 
@@ -189,6 +189,7 @@
 - 🟡 [Best Speech-to-Text Providers in 2026（Coval）](https://www.coval.ai/blog/best-speech-to-text-providers-in-2026-independent-benchmarks-and-how-to-choose/)：横跨 14 家供应商的独立基准（WER、延迟、话末检测、成本），并指导如何用你自己的真实流量做测试。
 - 🟢 [Best Speech-to-Text APIs in 2026（Deepgram）](https://deepgram.com/learn/best-speech-to-text-apis-2026)：供应商对比指南；注意作者为商业方。
 - 🟡 [Streaming vs Batch ASR（Arun Baby）](https://www.arunbaby.com/speech-tech/0001-streaming-asr/)：面向工程师的 RNN-T 与 Conformer 流式架构说明。
+- 🟡 [modulate-ai/speech-to-text-benchmark](https://github.com/modulate-ai/speech-to-text-benchmark)：可复现的 MIT 许可基准测试，从 WER、延迟与成本对比七种 STT 服务与模型（Velma、Deepgram、AssemblyAI、Chirp 3、MAI-Transcribe 2、Moonshine、whisper.cpp）；注意作者为商业机构（Modulate 开发了 Velma）。
 
 </details>
 
