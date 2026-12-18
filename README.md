@@ -466,7 +466,7 @@ Real production voice infrastructure is **the hardest unsolved problem in this s
 - 🟡 [Sierra: Constellation of Models](https://sierra.ai/blog/constellation-of-models): How a leading CX company composes 15+ models per agent.
 - 🟢 [LiveKit Agent Observability](https://livekit.com/products/agent-observability): Built-in tracing, transcripts, and per-stage latency for LiveKit Cloud.
 - 🟡 [LiveKit: OpenTelemetry Traces](https://docs.livekit.io/testing/observability/tracing/): Exports each agent session's spans (turns, STT/LLM/TTS stages, tool calls) to any OTLP backend, with a Langfuse walkthrough; note the commercial author.
-- 🟡 [Agnost AI](https://agnost.ai/): Production monitoring for voice and chat agents that takes OpenTelemetry traces from LiveKit Agents (plus Vapi, Retell, and Telnyx integrations), judges whole calls for failures, frustrated callers, and broken tool calls, alerts in Slack, and opens pull requests with fixes; note the commercial author.
+- 🟡 [Agnost AI](https://agnost.ai/): Production monitoring for voice agents that reads LiveKit Agents OpenTelemetry traces (plus Vapi, Retell, and Telnyx), flags failed calls and broken tool calls, and alerts in Slack; has a free tier; note the commercial author.
 
 </details>
 
