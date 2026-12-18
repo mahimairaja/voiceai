@@ -428,7 +428,7 @@ You'll rarely train from scratch, but knowing **which dataset a model was traine
 These are the **landmark papers behind the models you'll actually use**. Read the Whisper and Common Voice papers first: they're unusually approachable.
 
 <details>
-<summary><b>10 resources</b></summary>
+<summary><b>12 resources</b></summary>
 
 - 🟡 [Whisper: Robust Speech Recognition via Large-Scale Weak Supervision (2022)](https://arxiv.org/abs/2212.04356): Behind the most popular open ASR model; unusually clear prose for an ML paper.
 - 🟢 [HuggingFace Whisper fine-tuning blog (companion)](https://huggingface.co/blog/fine-tune-whisper): Hands-on walkthrough that lets you "feel" the Whisper paper in code.
@@ -440,6 +440,8 @@ These are the **landmark papers behind the models you'll actually use**. Read th
 - 🔴 [Moshi: A Speech-Text Foundation Model for Real-Time Dialogue (2024)](https://arxiv.org/abs/2410.00037): The first real-time full-duplex spoken LLM; introduces the Mimi codec and the "Inner Monologue" method (time-aligned text before audio tokens).
 - 🟡 [Open ASR Leaderboard preprint (2025)](https://arxiv.org/abs/2510.06961): Reproducible benchmark of 60+ ASR models across 11 datasets; the modern landscape map.
 - 🟡 [Full-Duplex-Bench: Evaluating Full-Duplex Spoken Dialogue Models on Turn-Taking (2025)](https://arxiv.org/abs/2503.04721): A reproducible benchmark for interruption handling and turn-taking in speech-to-speech models.
+- 🟡 [A Frontend-Backend Architecture for Tool Calls in Full-Duplex Speech Models (2026)](https://arxiv.org/abs/2609.19334): A duplex voice model hands tool calls to a text LLM backend and speaks the result, keeping turn-taking and interruption handling intact.
+- 🟡 [Full-Duplex-Bench-v3: Tool Use Under Real-World Disfluency (2026)](https://arxiv.org/abs/2604.04847): Tests GPT-Realtime, Gemini Live, Grok, Ultravox, and a cascaded pipeline on multi-step tool calls with real human speech; self-corrections and multi-step reasoning remain the most consistent failures.
 
 </details>
 
