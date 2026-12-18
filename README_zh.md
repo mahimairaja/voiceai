@@ -487,7 +487,7 @@
 - 🟢 [Voice Cloning Ethics（CAMB.AI）](https://www.camb.ai/blog-post/voice-cloning-ethics-consent-deepfakes-responsible-ai-voice-use)：同意框架、ELVIS 法案与欧盟 AI 法的实践概览。
 - 🟢 [What Is SynthID, and Why Is ElevenLabs Using It?（ElevenLabs 文档）](https://elevenlabs.io/docs/help-center/legal/audio-detector/what-is-synth-id-and-why-is-eleven-labs-using-it)：ElevenLabs 在其生成音频中全面采用 Google DeepMind 的不可听 SynthID 水印，并推出免费公开的 Audio Detector。
 - 🟡 [NCLC：Top Six TCPA/Robocall Developments 2024/2025](https://library.nclc.org/article/top-six-tcparobocall-developments-20242025)：消费者保护视角看实际执法重点。
-- 🟡 [Velma Deepfake Detect（Modulate）](https://www.modulate.ai/api/deepfake-detection-model)：面向批量与流式音频的合成语音检测 API，在 Hugging Face Speech Deepfake Arena 排名第一。
+- 🟡 [Velma Deepfake Detect（Modulate）](https://www.modulate.ai/api/deepfake-detection-model)：面向批量与流式音频的合成语音检测 API，在 Hugging Face Speech Deepfake Arena 排名第一；注意作者为商业机构。
 
 </details>
 
