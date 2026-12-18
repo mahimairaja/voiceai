@@ -154,7 +154,7 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 | **NVIDIA Parakeet (NeMo)** | Open source | Top-of-leaderboard accuracy |
 
 <details>
-<summary><b>27 resources</b></summary>
+<summary><b>28 resources</b></summary>
 
 ### Commercial APIs
 
@@ -189,6 +189,7 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 - 🟡 [Best Speech-to-Text Providers in 2026 (Coval)](https://www.coval.ai/blog/best-speech-to-text-providers-in-2026-independent-benchmarks-and-how-to-choose/): Independent benchmark across 14 providers (WER, latency, end-of-turn, cost), with guidance on testing against your own traffic.
 - 🟢 [Best Speech-to-Text APIs in 2026 (Deepgram)](https://deepgram.com/learn/best-speech-to-text-apis-2026): Provider comparison guide; note the commercial author.
 - 🟡 [Streaming vs Batch ASR (Arun Baby)](https://www.arunbaby.com/speech-tech/0001-streaming-asr/): Engineer-friendly explainer of RNN-T and Conformer streaming architectures.
+- 🟡 [modulate-ai/speech-to-text-benchmark](https://github.com/modulate-ai/speech-to-text-benchmark): Reproducible MIT-licensed benchmark of seven STT services and models (Velma, Deepgram, AssemblyAI, Chirp 3, MAI-Transcribe 2, Moonshine, whisper.cpp) on WER, latency, and cost; note the commercial author (Modulate makes Velma).
 
 </details>
 
