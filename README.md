@@ -358,7 +358,7 @@ The phone network has its own physics. Once you know which **SIP trunk provider*
 - 🟡 [LiveKit SIP Trunk Setup](https://docs.livekit.io/telephony/start/sip-trunk-setup/): Practical guide for wiring Twilio/Telnyx/Plivo/Wavix/Sinch trunks into LiveKit.
 - 🟡 [OpenAI Realtime API with SIP](https://developers.openai.com/api/docs/guides/voice-sip): Point a SIP trunk at OpenAI's SIP endpoint and accept each call from a webhook, configuring the session per call with no media bridge server; an EU endpoint is available.
 - 🟡 [Pipecat Telephony Overview](https://docs.pipecat.ai/pipecat/telephony/overview): Differences between WebSocket-based telephony and SIP-based call control.
-- 🟡 [baresip-python](https://github.com/daily-co/baresip-python): Asyncio SIP client library for Python whose wheels contain the baresip stack, so `pip install` is the whole install; registers, places and answers calls and passes PCM audio to and from your code, and it is the SIP layer under Pipecat's SIPTransport; note the commercial author (Daily).
+- 🟡 [baresip-python](https://github.com/daily-co/baresip-python): Asyncio SIP client for Python with baresip bundled in the wheels (pip install only); registers, places, and answers calls with PCM audio in and out, and powers Pipecat's SIPTransport; note the commercial author (Daily).
 
 </details>
 
