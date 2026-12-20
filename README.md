@@ -114,13 +114,14 @@ The frameworks below all let you wire STT, an LLM, and TTS together. **For open-
 | **OpenAI Realtime / GPT-Live / Gemini Live** | Realtime API | Speech-to-speech |
 
 <details>
-<summary><b>22 resources</b></summary>
+<summary><b>24 resources</b></summary>
 
 ### Open-source frameworks
 
 - 🟢 [LiveKit Agents: Voice AI Quickstart](https://docs.livekit.io/agents/start/voice-ai/): Working assistant in <10 min via Python or TypeScript, runs on top of WebRTC.
 - 🟢 [Pipecat: Quickstart](https://docs.pipecat.ai/pipecat/get-started/quickstart): Scaffolds a Deepgram + OpenAI + Cartesia pipeline via the Pipecat CLI (`uv tool install "pipecat-ai[cli]"`, then `pipecat init quickstart`); talk to it in the browser in ~5 minutes.
 - 🟡 [livekit-any-sfu](https://github.com/shipvoicekit/livekit-any-sfu): Runs an unchanged LiveKit Agents agent on other media layers (Daily and Cloudflare Realtime today) by changing one line, including phone calls through Twilio (inbound on both, outbound and transfer on Daily); room RPC, data streams and noise cancellation are ignored on a call; Apache-2.0, built by this list's maintainer.
+- 🟡 [Real-time Context Standard (RCS)](https://docs.pipecat.ai/api-reference/standards/real-time-context-standard): Open standard, developed by Deepgram with the Pipecat team, that carries how the user sounded and how the reply should be spoken between STT, LLM, and TTS in the same text stream; RCS 0.1 (October 2026) is an alpha and may change in ways that are not backward compatible.
 - 🔴 [Ultravox (fixie-ai/ultravox)](https://github.com/fixie-ai/ultravox): Open-weight speech LLM (a Whisper encoder feeding an LLM backbone; v0.7 runs on GLM-4.6, earlier releases on Llama, Gemma, and Qwen) that skips the separate ASR stage.
 - 🟡 [qwen-audio-agent](https://github.com/QwenAudio/qwen-audio-agent): Full-duplex voice runtime that drives coding agents (OpenCode, Claude Code, Codex, and other ACP backends) with barge-in, parallel background tasks, and a local wake word.
 - 🟡 [TEN Framework](https://github.com/TEN-framework/ten-framework): Open-source framework for real-time multimodal (voice, video, text) agents with pluggable ASR, LLM, and TTS extensions; licensed Apache 2.0 with additional restrictions and backed by Agora.
@@ -138,6 +139,7 @@ The frameworks below all let you wire STT, an LLM, and TTS together. **For open-
 - 🟡 [Twilio ConversationRelay](https://www.twilio.com/docs/voice/conversationrelay): WebSocket bridge that handles STT/TTS so you focus on LLM logic; works with any LLM.
 - 🟡 [ThunderPhone Realtime API](https://thunderphone.com/docs/api-reference/realtime): OpenAI-Realtime-compatible speech-to-speech WebSocket for phone agents (47 languages, telephony support), with official Pipecat and LiveKit Agents plugins.
 - 🟡 [Eleven Realtime (ElevenLabs)](https://elevenlabs.io/docs/eleven-agents/guides/openai-realtime-compatibility): OpenAI-Realtime-compatible API (October 2026) with `eleven_realtime_v1_mini` and `eleven_realtime_v1_max`, a cascade of distinct models behind one WebSocket; a WebSocket OpenAI client can switch by changing the endpoint and key (no WebRTC, and the app captures and plays 24 kHz PCM16 audio itself).
+- 🟡 [Meta Muse Realtime Voice](https://dev.meta.ai/docs/muse-realtime-voice): Speech-to-speech model on the Meta Model API (December 2026, `muse-realtime-voice-1.0`, $0.02 per minute of session time) that hands lookups and tool calls to your own agent or a Muse model while it keeps talking; 11 languages, WebSocket only, and turn-based rather than full duplex; also available in LiveKit Agents and Pipecat.
 - 🟡 [xAI Grok Voice 3.0](https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech): Speech-to-speech model (`grok-voice-3.0`, October 2026) over WebSocket or SIP with server VAD or manual turns, uninterruptible forced messages, and 8 kHz G.711; `grok-voice-2.0` is deprecated.
 - 🟡 [PolyAI Dialog-RSN-1](https://docs.poly.ai/dialog-rsn-1/quickstart): Audio-native reasoning model for calls behind an OpenAI-Realtime-compatible WebSocket; it returns speech, or text only so you keep your own TTS voice.
 ### Vendor-neutral comparisons
@@ -163,7 +165,7 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 | **NVIDIA Parakeet (NeMo)** | Open source | Top-of-leaderboard accuracy |
 
 <details>
-<summary><b>28 resources</b></summary>
+<summary><b>30 resources</b></summary>
 
 ### Commercial APIs
 
@@ -177,7 +179,9 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 - 🟡 [Gladia Solaria-3](https://www.gladia.io/blog/solaria-3-speech-to-text-model-for-european-languages): STT tuned for noisy, multi-speaker European business audio (9.6% WER on English production calls).
 - 🟢 [Gradium STT](https://docs.gradium.ai/guides/speech-to-text): Streaming STT with built-in semantic VAD; step messages every 80 ms carry end-of-turn probabilities so agents can decide when a speaker has finished.
 - 🟡 [Meta Muse Voice Transcribe](https://developer.meta.com/ai/models/muse-voice-transcribe/): One streaming model for ASR, diarization (20+ speakers), and endpointing across 25 languages with code-switching (September 2026); the most accurate model in the Pipecat streaming benchmark, though with slower P95 finalization.
-- 🟢 [Gemini 3.5 Transcribe](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-transcribe): Google's dedicated STT (August 2026) with a batch model and a streaming Live API model (`gemini-3.5-transcribe-live`, preview) across 85+ languages.
+- 🟢 [Gemini Transcribe 1](https://ai.google.dev/gemini-api/docs/transcribe): Google's dedicated STT (December 2026), drop-in upgrades from Gemini 3.5 Transcribe: batch `gemini-transcribe-1` (93 languages, diarization, word timestamps) and streaming `gemini-transcribe-live-1` on the Live API (88 languages, tuned for 8 kHz and 16 kHz phone audio).
+- 🟢 [ElevenLabs Scribe v3 and Scribe v3 Live](https://elevenlabs.io/docs/overview/capabilities/speech-to-text): Batch (`scribe_v3`) and streaming (`scribe_v3_live`) STT (November 2026) across 90+ languages; the Live model adds turn prediction and mid-sentence language switching, with ~150 ms latency and 44% lower semantic WER than Scribe v2 Realtime (vendor figures).
+- 🟡 [Cohere Transcribe 2 and Transcribe 2 Nano](https://docs.cohere.com/docs/transcribe): Open-weight (Apache-2.0) batch ASR (December 2026) in 2B and 450M sizes covering 14 languages, with word timestamps, language detection, and verbatim or clean transcripts; the Nano model targets edge devices.
 - 🟢 [Mistral Voxtral Transcribe 3](https://docs.mistral.ai/studio/audio/speech-to-text/overview): Batch Small and Mini models across 50+ languages from $0.0035/min, plus the streaming `voxtral-mini-transcribe-realtime-3-0` with sub-500 ms latency (vendor figure) at $0.008/min (October 2026).
 - 🟢 [Velma Transcribe (Modulate)](https://docs.modulate.ai/quickstart): Batch and streaming speech-to-text API with diarization and emotion and accent detection.
 ### Open source
@@ -219,7 +223,7 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 
 ### Commercial APIs
 
-- 🟢 [ElevenLabs Docs](https://elevenlabs.io/docs): Industry-leading quality, voice cloning, and Agents platform in one SDK.
+- 🟢 [ElevenLabs Docs](https://elevenlabs.io/docs): TTS, voice cloning, and the Agents platform in one SDK; the current TTS models are Eleven v4 (`eleven_v4`) and the real-time Eleven v4 Turbo (`eleven_v4_turbo`, ~100 ms median inference latency, vendor figure), both covering 90+ languages (September 2026).
 - 🟢 [Cartesia Sonic Quickstart](https://docs.cartesia.ai/build-with-cartesia/tts-models/latest): Sonic 3.6 (44 languages, dated snapshots, native turn detection), sub-90 ms first-byte latency, designed specifically for voice agents.
 - 🟢 [Deepgram Flux TTS](https://developers.deepgram.com/docs/flux-tts/overview): Deepgram's voice-agent-first streaming TTS (GA August 2026) on `/v2/speak`; the WebSocket transport is turn-based and interruptible with cross-turn context (REST is stateless batch); Aura-2 is still available.
 - 🟢 [OpenAI TTS (gpt-4o-mini-tts)](https://developers.openai.com/api/docs/guides/text-to-speech): **Migrate now:** `gpt-4o-mini-tts`, `tts-1`, and `tts-1-hd` shut down on January 6, 2027; OpenAI's listed replacement is `gpt-realtime-2.1-mini` on the Realtime API, which is not a drop-in for `/v1/audio/speech`.
@@ -291,7 +295,7 @@ Pure VAD is no longer enough: modern agents combine **acoustic VAD with a small 
 - 🟡 [TEN Turn Detection](https://github.com/ten-framework/ten-turn-detection): Model that predicts when a speaker has finished their turn, for natural back-and-forth with voice agents; backed by Agora, check the license terms.
 - 🟢 [Silero VAD](https://github.com/snakers4/silero-vad): MIT-licensed pre-trained VAD; <1 ms per chunk on CPU. The de facto VAD inside LiveKit and Pipecat.
 - 🟡 [LiveKit Turn Detector v1.0](https://livekit.com/blog/solving-end-of-turn-detection): Audio-native end-of-turn model (fused semantic + acoustic, no transcript) across 14 languages; now the LiveKit default.
-- 🟡 [Deepgram Flux](https://deepgram.com/learn/fluxing-conversational-state-and-speech-to-text): All-in-one conversational STT with built-in end-of-turn detection (English median EOT <300 ms; Flux Multilingual adds 10 languages with mid-call switching), integrated with Deepgram's Voice Agent API; collapses STT and turn detection into a single model.
+- 🟡 [Deepgram Flux](https://deepgram.com/learn/fluxing-conversational-state-and-speech-to-text): All-in-one conversational STT with built-in end-of-turn detection (English median EOT <300 ms); Flux v1.5 (December 2026, opt in with `flux-general-en-v1.5` or `flux-general-multi-v1.5`) uses earlier turns as context and takes Flux Multilingual from 10 to 55 languages; integrated with Deepgram's Voice Agent API; collapses STT and turn detection into a single model.
 - 🟡 [Pipecat Smart Turn v3.2](https://www.daily.co/blog/smart-turn-v3-2-handling-noisy-environments-and-short-responses/): Open BSD-2 audio-native turn detection covering 23 languages; the 8 MB int8 CPU build runs in about 10 ms on fast CPUs, with better handling of background noise and short replies.
 - 🟡 [pipecat-ai/smart-turn](https://github.com/pipecat-ai/smart-turn): Repo with model code, training scripts, and integration examples (~8M params, Whisper-Tiny base).
 - 🟡 [Krisp Turn-Taking v2 (VIVA SDK)](https://krisp.ai/blog/krisp-turn-taking-v2-voice-ai-viva-sdk/): Commercial audio-only turn-taking model with interruption prediction that separates barge-ins from backchannels; works with any STT/LLM/TTS stack.
@@ -397,7 +401,7 @@ Clone these instead of writing boilerplate from scratch.
 <summary><b>7 resources</b></summary>
 
 - 🟢→🔴 [livekit/agents](https://github.com/livekit/agents): The flagship open-source Python/Node framework for production voice agents (tip: pair it with the LiveKit Docs MCP server and Agent Skill for AI-assisted builds).
-- 🟢→🔴 [pipecat-ai/pipecat](https://github.com/pipecat-ai/pipecat): Vendor-neutral framework with 80+ STT/LLM/TTS service integrations.
+- 🟢→🔴 [pipecat-ai/pipecat](https://github.com/pipecat-ai/pipecat): Vendor-neutral, BSD-2-licensed framework with 200+ service integrations; Deepgram bought its maker Daily in October 2026, and an independent Pipecat Foundation is being set up to steer it.
 - 🟢 [livekit-examples/agent-starter-python](https://github.com/livekit-examples/agent-starter-python): Production-ready starter with Dockerfile, CI-run conversation simulations, a multilingual turn detector, and core plugins.
 - 🟢 [livekit-examples (org)](https://github.com/livekit-examples): Official collection of LiveKit Python/React/Swift/Android starters.
 - 🟢→🟡 [pipecat-ai/pipecat-examples](https://github.com/pipecat-ai/pipecat-examples): Sample apps for push-to-talk, websocket, telephony, and multimodal use cases.
@@ -496,9 +500,10 @@ Real production voice infrastructure is **the hardest unsolved problem in this s
 If you're shipping a voice agent in 2026, **disclosure and consent are no longer optional**. EU AI Act Article 50 has applied since 2 August 2026, and the FCC treats AI voices as artificial under the TCPA.
 
 <details>
-<summary><b>12 resources</b></summary>
+<summary><b>13 resources</b></summary>
 
 - 🟢 [FCC: AI-Generated Voices in Robocalls Illegal (Feb 2024)](https://www.fcc.gov/document/fcc-makes-ai-generated-voices-robocalls-illegal): The landmark TCPA ruling every U.S. voice-agent dev must read.
+- 🟡 [FCC: Proposed AI-Generated Call Disclosure Rules (Federal Register, Sept 2024)](https://www.govinfo.gov/content/pkg/FR-2024-09-10/html/2024-19028.htm): Would require callers to say at the start of each call that it uses AI; still only a proposal (the FCC's regulatory agenda lists its next step as undetermined, and no final rule had been published as of December 2026), so plan for it but don't cite it as law.
 - 🟡 [EU AI Act: Article 50 (Transparency for Deepfakes & AI Interactions)](https://artificialintelligenceact.eu/article/50/): Authoritative text of EU disclosure rules; the obligations have applied since 2 August 2026 (the only grace period, for the Article 50(2) machine-readable marking duty on generative systems already on the market, ended on 2 December 2026).
 - 🟡 [European Commission: Guidelines on Article 50 Transparency Obligations](https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems): Official non-binding guidelines (20 July 2026) on when users must be told they are talking to an AI, how to mark synthetic audio, and how to label deep fakes.
 - 🟡 [European Commission: Code of Practice on AI-Generated Content](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content): Official EU implementation guidance on watermarking and labelling; the finalized Code was published on 10 June 2026.
@@ -524,7 +529,7 @@ Subscribe to two or three to stay current: the field moves quickly.
 - [Deepgram Learn](https://deepgram.com/learn): Tutorials on STT/TTS, voice agent design, evals, and pipeline architecture.
 - [Cartesia Blog](https://cartesia.ai/blog): State-space TTS models, Sonic releases, and yearly "State of Voice AI" reports.
 - [ElevenLabs Blog](https://elevenlabs.io/blog): Product and research announcements with implementation notes.
-- [Daily.co Blog (Pipecat)](https://www.daily.co/blog/): Posts from Pipecat's maintainers covering scaling and feature releases.
+- [Daily.co Blog (Pipecat)](https://www.daily.co/blog/): Posts from Pipecat's maintainers (Daily has been part of Deepgram since October 2026) covering scaling and feature releases.
 - [Voice AI & Voice Agents: An Illustrated Primer](https://voiceaiandvoiceagents.com/): Free, regularly-updated long-form primer.
 - [Voice AI Space](https://www.voiceaispace.com/): Vendor-neutral hub for the voice AI ecosystem: a curated product and tool directory, the Voice AI Newsroom, tutorials and repos, a jobs board, and community meetups.
 - [Voice AI Newsletter (Krisp)](https://voice-ai-newsletter.krisp.ai/): "Future of Voice AI" interview series with founders.
