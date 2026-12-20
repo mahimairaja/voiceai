@@ -114,7 +114,7 @@ The frameworks below all let you wire STT, an LLM, and TTS together. **For open-
 | **OpenAI Realtime / GPT-Live / Gemini Live** | Realtime API | Speech-to-speech |
 
 <details>
-<summary><b>24 resources</b></summary>
+<summary><b>25 resources</b></summary>
 
 ### Open-source frameworks
 
@@ -140,6 +140,7 @@ The frameworks below all let you wire STT, an LLM, and TTS together. **For open-
 - 🟡 [ThunderPhone Realtime API](https://thunderphone.com/docs/api-reference/realtime): OpenAI-Realtime-compatible speech-to-speech WebSocket for phone agents (47 languages, telephony support), with official Pipecat and LiveKit Agents plugins.
 - 🟡 [Eleven Realtime (ElevenLabs)](https://elevenlabs.io/docs/eleven-agents/guides/openai-realtime-compatibility): OpenAI-Realtime-compatible API (October 2026) with `eleven_realtime_v1_mini` and `eleven_realtime_v1_max`, a cascade of distinct models behind one WebSocket; a WebSocket OpenAI client can switch by changing the endpoint and key (no WebRTC, and the app captures and plays 24 kHz PCM16 audio itself).
 - 🟡 [Meta Muse Realtime Voice](https://dev.meta.ai/docs/muse-realtime-voice): Speech-to-speech model on the Meta Model API (December 2026, `muse-realtime-voice-1.0`, $0.02 per minute of session time) that hands lookups and tool calls to your own agent or a Muse model while it keeps talking; 11 languages, WebSocket only, and turn-based rather than full duplex; also available in LiveKit Agents and Pipecat.
+- 🟡 [Qwen-Audio-3.1-Live](https://docs.qwencloud.com/models/qwen-audio-3-1-live): Alibaba's full-duplex speech-to-speech service (November 2026, API only) that keeps talking while a configurable backend model or your own agent runs tasks and tool calls, then speaks the results; billed per second of session time.
 - 🟡 [xAI Grok Voice 3.0](https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech): Speech-to-speech model (`grok-voice-3.0`, October 2026) over WebSocket or SIP with server VAD or manual turns, uninterruptible forced messages, and 8 kHz G.711; `grok-voice-2.0` is deprecated.
 - 🟡 [PolyAI Dialog-RSN-1](https://docs.poly.ai/dialog-rsn-1/quickstart): Audio-native reasoning model for calls behind an OpenAI-Realtime-compatible WebSocket; it returns speech, or text only so you keep your own TTS voice.
 ### Vendor-neutral comparisons
@@ -165,7 +166,7 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 | **NVIDIA Parakeet (NeMo)** | Open source | Top-of-leaderboard accuracy |
 
 <details>
-<summary><b>30 resources</b></summary>
+<summary><b>31 resources</b></summary>
 
 ### Commercial APIs
 
@@ -182,6 +183,7 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 - 🟢 [Gemini Transcribe 1](https://ai.google.dev/gemini-api/docs/transcribe): Google's dedicated STT (December 2026), drop-in upgrades from Gemini 3.5 Transcribe: batch `gemini-transcribe-1` (93 languages, diarization, word timestamps) and streaming `gemini-transcribe-live-1` on the Live API (88 languages, tuned for 8 kHz and 16 kHz phone audio).
 - 🟢 [ElevenLabs Scribe v3 and Scribe v3 Live](https://elevenlabs.io/docs/overview/capabilities/speech-to-text): Batch (`scribe_v3`) and streaming (`scribe_v3_live`) STT (November 2026) across 90+ languages; the Live model adds turn prediction and mid-sentence language switching, with ~150 ms latency and 44% lower semantic WER than Scribe v2 Realtime (vendor figures).
 - 🟡 [Cohere Transcribe 2 and Transcribe 2 Nano](https://docs.cohere.com/docs/transcribe): Open-weight (Apache-2.0) batch ASR (December 2026) in 2B and 450M sizes covering 14 languages, with word timestamps, language detection, and verbatim or clean transcripts; the Nano model targets edge devices.
+- 🟢 [Inworld Realtime STT-1.5](https://inworld.ai/blog/introducing-realtime-stt-1-5): Streaming STT for voice agents (December 2026) in 30 languages at $0.10 per audio hour, with turn detection from SAVA, Inworld's open-source speech and end-of-turn model (Apache-2.0 code and weights); accuracy figures are vendor-reported.
 - 🟢 [Mistral Voxtral Transcribe 3](https://docs.mistral.ai/studio/audio/speech-to-text/overview): Batch Small and Mini models across 50+ languages from $0.0035/min, plus the streaming `voxtral-mini-transcribe-realtime-3-0` with sub-500 ms latency (vendor figure) at $0.008/min (October 2026).
 - 🟢 [Velma Transcribe (Modulate)](https://docs.modulate.ai/quickstart): Batch and streaming speech-to-text API with diarization and emotion and accent detection.
 ### Open source
@@ -219,7 +221,7 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 | **Chatterbox** | Open source | Cloning + emotion control |
 
 <details>
-<summary><b>23 resources</b></summary>
+<summary><b>26 resources</b></summary>
 
 ### Commercial APIs
 
@@ -228,7 +230,10 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 - 🟢 [Deepgram Flux TTS](https://developers.deepgram.com/docs/flux-tts/overview): Deepgram's voice-agent-first streaming TTS (GA August 2026) on `/v2/speak`; the WebSocket transport is turn-based and interruptible with cross-turn context (REST is stateless batch); Aura-2 is still available.
 - 🟢 [OpenAI TTS (gpt-4o-mini-tts)](https://developers.openai.com/api/docs/guides/text-to-speech): **Migrate now:** `gpt-4o-mini-tts`, `tts-1`, and `tts-1-hd` shut down on January 6, 2027; OpenAI's listed replacement is `gpt-realtime-2.1-mini` on the Realtime API, which is not a drop-in for `/v1/audio/speech`.
 - 🟢 [Soniox Text-to-Speech](https://soniox.com/docs/tts/get-started): Low-latency streaming TTS over WebSocket with multilingual voices; pairs with Soniox STT and translation.
-- 🟢 [Gradium TTS](https://docs.gradium.ai/guides/text-to-speech): Streaming WebSocket TTS with 158 ms P50 time to first audio and instant voice cloning in five languages.
+- 🟢 [Gradium TTS](https://docs.gradium.ai/guides/text-to-speech): Streaming WebSocket TTS whose new default model (December 2026) reaches first audio in about 50 ms (vendor figure), with instant voice cloning in 15 languages.
+- 🟢 [Fish Audio S3 Pro](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro): Fish Audio's recommended TTS for voice agents (December 2026), API only with closed weights, tuned to read names, numbers, codes, and addresses correctly; 68 languages, with text normalization in the 11 top-tier ones.
+- 🟢 [AssemblyAI-TTS-1.1](https://www.assemblyai.com/blog/introducing-assemblyai-tts-1-1): Streaming TTS for voice agents (December 2026) in 25 languages, with an inaudible watermark on every clip and $15 per 1M characters; pairs with AssemblyAI STT on one API key.
+- 🟢 [Higgs TTS 3.1 (Boson AI)](https://www.boson.ai/blog/higgs-tts-3-1): Hosted streaming TTS for voice agents (December 2026) in 197 languages (110 benchmarked by Boson) with token timestamps and voice cloning, on an OpenAI-compatible API; ranked first for naturalness on Cekura's TTS benchmark. Only the older Higgs TTS 3 has weights (non-commercial).
 - 🟢 [Gandr TTS](https://gandr.ai/docs): Streaming TTS over SSE or WebSocket with 116 ms p50 time to first audio (vendor figure), six multilingual voices across 23 languages, and watermarked output; ships LiveKit Agents and Pipecat integrations.
 - 🟢 [Speechify Text-to-Speech API (Simba 3.5)](https://docs.speechify.ai/build/guides/get-started/quickstart): Streaming TTS over HTTP; `simba-3.5` covers 48 languages under one model ID, Simba 3.2 and 3.0 add SSML and emotion control, and Simba 3.2 had a 106 ms median time to first audio on Coval's independent benchmark (September 2026).
 - 🟢 [Mistral Voxtral TTS 3](https://docs.mistral.ai/studio/audio/text-to-speech/overview): Voxtral Mini TTS 3 (October 2026) with voice cloning across 35+ languages at $13 per 1M characters; Mistral's voice agent SDK, built on LiveKit, pairs it with Voxtral realtime STT.
@@ -273,7 +278,7 @@ A voice agent's perceived intelligence is bounded by **how fast the LLM streams 
 - 🔴 [Moshi (kyutai-labs)](https://github.com/kyutai-labs/moshi): Open full-duplex speech-text foundation model (~200 ms, Mimi codec). Kyutai's broader stack now includes Unmute (cascaded STT+LLM+TTS with tool use), Kyutai STT/TTS, and Hibiki (streaming translation).
 - 🔴 [NVIDIA NemotronLabs VoiceChat 11B](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B): Open-weight English full-duplex speech model (August 2026) with tool calling and about 450 ms turn-taking (vendor figure); weights under the OpenMDW 1.1 license, inference code in NeMo Speech.
 - 🟡 [Speech-to-Speech Models in 2026: Three Architectural Bets (Krzysztof Sopyla)](https://ai.ksopyla.com/posts/voice-to-voice-models-2026-review/): Vendor-neutral comparison of full-duplex (Moshi), near-duplex multimodal (Qwen-Omni), and cascade approaches, with FullDuplexBench numbers and tradeoffs.
-- 🟢 [Artificial Analysis: Speech-to-Speech](https://artificialanalysis.ai/speech-to-speech): Independent leaderboard for speech-to-speech models on reasoning (Big Bench Audio), conversational dynamics (Full-Duplex-Bench), latency, and price, plus a blind arena.
+- 🟢 [Artificial Analysis: Speech-to-Speech](https://artificialanalysis.ai/speech-to-speech): Independent leaderboard whose Speech to Speech Index weights four parts equally: reasoning (Big Bench Audio), agentic tool use on customer-service calls (τ-Voice 2.0), blind-arena preference, and arena task success; conversational dynamics (Full-Duplex-Bench), latency, and price are shown alongside.
 ### Voice-specific prompting and tools
 
 - 🟢 [OpenAI Voice Agents Guide](https://developers.openai.com/api/docs/guides/voice-agents): Compares GPT-Live (full duplex), Realtime sessions, and chained pipelines, with prompt and tool best practices.

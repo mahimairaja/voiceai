@@ -114,7 +114,7 @@
 | **OpenAI Realtime / GPT-Live / Gemini Live** | 实时 API | 语音到语音 |
 
 <details>
-<summary><b>24 项资源</b></summary>
+<summary><b>25 项资源</b></summary>
 
 ### 开源框架
 
@@ -140,6 +140,7 @@
 - 🟡 [ThunderPhone Realtime API](https://thunderphone.com/docs/api-reference/realtime)：兼容 OpenAI Realtime 协议的语音到语音 WebSocket，面向电话智能体（47 种语言、支持电话接入），提供 Pipecat 与 LiveKit Agents 官方插件。
 - 🟡 [Eleven Realtime（ElevenLabs）](https://elevenlabs.io/docs/eleven-agents/guides/openai-realtime-compatibility)：兼容 OpenAI Realtime 协议的 API（2026 年 10 月），提供 `eleven_realtime_v1_mini` 与 `eleven_realtime_v1_max`，在同一个 WebSocket 后面串联多个独立模型；使用 WebSocket 的 OpenAI 客户端只需更换端点与密钥即可切换（不支持 WebRTC，应用需自行采集与播放 24 kHz PCM16 音频）。
 - 🟡 [Meta Muse Realtime Voice](https://dev.meta.ai/docs/muse-realtime-voice)：Meta Model API 上的语音到语音模型（2026 年 12 月，`muse-realtime-voice-1.0`，按会话时长每分钟 $0.02），在继续对话的同时把查询与工具调用交给你自己的智能体或 Muse 模型；支持 11 种语言，仅限 WebSocket，采用轮流对话而非全双工；也可在 LiveKit Agents 与 Pipecat 中使用。
+- 🟡 [Qwen-Audio-3.1-Live](https://docs.qwencloud.com/models/qwen-audio-3-1-live)：阿里巴巴的全双工语音到语音服务（2026 年 11 月，仅提供 API），在可配置的后台模型或你自己的智能体执行任务与工具调用时继续对话，并播报结果；按会话秒数计费。
 - 🟡 [xAI Grok Voice 3.0](https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech)：语音到语音模型（`grok-voice-3.0`，2026 年 10 月），支持 WebSocket 或 SIP、服务端 VAD 或手动轮次、不可打断的强制消息以及 8 kHz G.711；`grok-voice-2.0` 已弃用。
 - 🟡 [PolyAI Dialog-RSN-1](https://docs.poly.ai/dialog-rsn-1/quickstart)：直接基于通话音频推理的对话模型，提供兼容 OpenAI Realtime 协议的 WebSocket；可返回语音，也可只返回文本，以便沿用你自己的 TTS 音色。
 ### 厂商中立对比
@@ -165,7 +166,7 @@
 | **NVIDIA Parakeet（NeMo）** | 开源 | 榜单前列准确率 |
 
 <details>
-<summary><b>30 项资源</b></summary>
+<summary><b>31 项资源</b></summary>
 
 ### 商业 API
 
@@ -182,6 +183,7 @@
 - 🟢 [Gemini Transcribe 1](https://ai.google.dev/gemini-api/docs/transcribe)：Google 专用 STT（2026 年 12 月），可直接替换 Gemini 3.5 Transcribe：批处理 `gemini-transcribe-1`（93 种语言、话者分离、词级时间戳）与 Live API 上的流式 `gemini-transcribe-live-1`（88 种语言，针对 8 kHz 与 16 kHz 电话音频优化）。
 - 🟢 [ElevenLabs Scribe v3 与 Scribe v3 Live](https://elevenlabs.io/docs/overview/capabilities/speech-to-text)：批处理（`scribe_v3`）与流式（`scribe_v3_live`）STT（2026 年 11 月），覆盖 90+ 种语言；Live 模型新增话轮预测与句中语种切换，延迟约 150 ms，语义 WER 比 Scribe v2 Realtime 低 44%（厂商数据）。
 - 🟡 [Cohere Transcribe 2 与 Transcribe 2 Nano](https://docs.cohere.com/docs/transcribe)：开放权重（Apache-2.0）的批处理 ASR（2026 年 12 月），提供 2B 与 450M 两种规模，覆盖 14 种语言，支持词级时间戳、语种检测以及逐字或清理后的转写；Nano 模型面向边缘设备。
+- 🟢 [Inworld Realtime STT-1.5](https://inworld.ai/blog/introducing-realtime-stt-1-5)：面向语音智能体的流式 STT（2026 年 12 月），支持 30 种语言，每音频小时 $0.10，话轮检测由 Inworld 的开源语音与话末检测模型 SAVA 提供（代码与权重均为 Apache-2.0）；准确率数据由厂商提供。
 - 🟢 [Mistral Voxtral Transcribe 3](https://docs.mistral.ai/studio/audio/speech-to-text/overview)：批处理 Small 与 Mini 模型覆盖 50+ 种语言，最低 $0.0035/分钟；另有流式模型 `voxtral-mini-transcribe-realtime-3-0`，延迟低于 500 ms（厂商数据），价格 $0.008/分钟（2026 年 10 月）。
 - 🟢 [Velma Transcribe（Modulate）](https://docs.modulate.ai/quickstart)：支持批量与流式的语音转文字 API，内置说话人分离、情绪与口音检测。
 ### 开源
@@ -219,7 +221,7 @@
 | **Chatterbox** | 开源 | 克隆 + 情感控制 |
 
 <details>
-<summary><b>23 项资源</b></summary>
+<summary><b>26 项资源</b></summary>
 
 ### 商业 API
 
@@ -228,7 +230,10 @@
 - 🟢 [Deepgram Flux TTS](https://developers.deepgram.com/docs/flux-tts/overview)：Deepgram 面向语音智能体的流式 TTS（2026 年 8 月 GA），通过 `/v2/speak` 提供；WebSocket 接入按轮次合成、可被打断并保留跨轮上下文（REST 为无状态批处理）；Aura-2 仍可使用。
 - 🟢 [OpenAI TTS（gpt-4o-mini-tts）](https://developers.openai.com/api/docs/guides/text-to-speech)：**请立即迁移**：`gpt-4o-mini-tts`、`tts-1` 与 `tts-1-hd` 将于 2027 年 1 月 6 日停用；OpenAI 列出的替代模型是 Realtime API 上的 `gpt-realtime-2.1-mini`，它不能直接替换 `/v1/audio/speech`。
 - 🟢 [Soniox 文字转语音](https://soniox.com/docs/tts/get-started)：低延迟流式 TTS（WebSocket，另有 REST API），多语种音色；与 Soniox STT 及翻译搭配，构成单供应商实时语音到语音栈。
-- 🟢 [Gradium TTS](https://docs.gradium.ai/guides/text-to-speech)：基于 WebSocket 的流式 TTS，P50 首音频延迟 158 ms，支持五种语言的即时声音克隆。
+- 🟢 [Gradium TTS](https://docs.gradium.ai/guides/text-to-speech)：基于 WebSocket 的流式 TTS，新的默认模型（2026 年 12 月）首音频约 50 ms（厂商数据），支持 15 种语言的即时声音克隆。
+- 🟢 [Fish Audio S3 Pro](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro)：Fish Audio 推荐的语音智能体 TTS（2026 年 12 月），仅提供 API、权重不公开，针对姓名、数字、代码与地址的正确朗读做了优化；支持 68 种语言，其中 11 种顶级语言支持文本规范化。
+- 🟢 [AssemblyAI-TTS-1.1](https://www.assemblyai.com/blog/introducing-assemblyai-tts-1-1)：面向语音智能体的流式 TTS（2026 年 12 月），支持 25 种语言，每段音频都带不可听水印，每 100 万字符 $15；可与 AssemblyAI STT 共用一个 API 密钥。
+- 🟢 [Higgs TTS 3.1（Boson AI）](https://www.boson.ai/blog/higgs-tts-3-1)：面向语音智能体的托管流式 TTS（2026 年 12 月），支持 197 种语言（Boson 评测了其中 110 种），提供 token 级时间戳与声音克隆，兼容 OpenAI API；在 Cekura 的 TTS 基准中自然度排名第一。只有较早的 Higgs TTS 3 提供权重（非商用）。
 - 🟢 [Gandr TTS](https://gandr.ai/docs)：通过 SSE 或 WebSocket 提供流式 TTS，P50 首音频延迟 116 ms（厂商数据），六种多语种音色覆盖 23 种语言，输出带水印；提供 LiveKit Agents 与 Pipecat 集成。
 - 🟢 [Speechify Text-to-Speech API（Simba 3.5）](https://docs.speechify.ai/build/guides/get-started/quickstart)：基于 HTTP 的流式 TTS；`simba-3.5` 以一个模型 ID 覆盖 48 种语言，Simba 3.2 与 3.0 支持 SSML 与情感控制，Simba 3.2 在 Coval 独立基准中首音频中位延迟为 106 ms（2026 年 9 月）。
 - 🟢 [Mistral Voxtral TTS 3](https://docs.mistral.ai/studio/audio/text-to-speech/overview)：Voxtral Mini TTS 3（2026 年 10 月）支持声音克隆，覆盖 35+ 种语言，价格为每 100 万字符 $13；Mistral 基于 LiveKit 的语音智能体 SDK 将其与 Voxtral 实时 STT 组合使用。
@@ -273,7 +278,7 @@
 - 🔴 [Moshi（kyutai-labs）](https://github.com/kyutai-labs/moshi)：开源全双工语音–文本基础模型（约 200 ms，Mimi 编解码）。Kyutai 更完整的技术栈现已包含 Unmute（级联 STT+LLM+TTS，支持工具调用）、Kyutai STT/TTS 与 Hibiki（流式翻译）。
 - 🔴 [NVIDIA NemotronLabs VoiceChat 11B](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B)：开放权重的英语全双工语音模型（2026 年 8 月），支持工具调用，轮次切换约 450 ms（厂商数据）；权重采用 OpenMDW 1.1 许可，推理代码位于 NeMo Speech。
 - 🟡 [Speech-to-Speech Models in 2026: Three Architectural Bets（Krzysztof Sopyla）](https://ai.ksopyla.com/posts/voice-to-voice-models-2026-review/)：厂商中立对比全双工（Moshi）、近双工多模态（Qwen-Omni）与级联三种路线，附 FullDuplexBench 数据与取舍。
-- 🟢 [Artificial Analysis：Speech-to-Speech](https://artificialanalysis.ai/speech-to-speech)：语音到语音模型的独立榜单，覆盖推理（Big Bench Audio）、对话动态（Full-Duplex-Bench）、延迟与价格，并提供盲测对战。
+- 🟢 [Artificial Analysis：Speech-to-Speech](https://artificialanalysis.ai/speech-to-speech)：独立榜单，其 Speech to Speech Index 对四部分等权计分：推理（Big Bench Audio）、客服通话中的智能体工具调用（τ-Voice 2.0）、盲测对战偏好以及对战任务成功率；对话动态（Full-Duplex-Bench）、延迟与价格另行列出。
 ### 面向语音智能体的提示与工具
 
 - 🟢 [OpenAI Voice Agents 指南](https://developers.openai.com/api/docs/guides/voice-agents)：对比 GPT-Live（全双工）、Realtime 会话与链式流水线，含提示与工具最佳实践。
