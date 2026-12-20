@@ -220,7 +220,7 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 
 - 🟢 [ElevenLabs Docs](https://elevenlabs.io/docs): Industry-leading quality, voice cloning, and Agents platform in one SDK.
 - 🟢 [Cartesia Sonic Quickstart](https://docs.cartesia.ai/build-with-cartesia/tts-models/latest): Sonic 3.6 (44 languages, dated snapshots, native turn detection), sub-90 ms first-byte latency, designed specifically for voice agents.
-- 🟢 [Deepgram Flux TTS](https://developers.deepgram.com/docs/flux-tts/overview): Deepgram's voice-agent-first streaming TTS (GA August 2026) on `/v2/speak` over WebSocket or REST, turn-based and interruptible with cross-turn context; Aura-2 is still available.
+- 🟢 [Deepgram Flux TTS](https://developers.deepgram.com/docs/flux-tts/overview): Deepgram's voice-agent-first streaming TTS (GA August 2026) on `/v2/speak`; the WebSocket transport is turn-based and interruptible with cross-turn context (REST is stateless batch); Aura-2 is still available.
 - 🟢 [OpenAI TTS (gpt-4o-mini-tts)](https://developers.openai.com/api/docs/guides/text-to-speech): **Migrate now:** `gpt-4o-mini-tts`, `tts-1`, and `tts-1-hd` shut down on January 6, 2027; OpenAI's listed replacement is `gpt-realtime-2.1-mini` on the Realtime API, which is not a drop-in for `/v1/audio/speech`.
 - 🟢 [Soniox Text-to-Speech](https://soniox.com/docs/tts/get-started): Low-latency streaming TTS over WebSocket with multilingual voices; pairs with Soniox STT and translation.
 - 🟢 [Gradium TTS](https://docs.gradium.ai/guides/text-to-speech): Streaming WebSocket TTS with 158 ms P50 time to first audio and instant voice cloning in five languages.

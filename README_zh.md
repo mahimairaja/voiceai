@@ -220,7 +220,7 @@
 
 - 🟢 [ElevenLabs 文档](https://elevenlabs.io/docs)：业界领先音质、声音克隆与 Agents 平台同属一套 SDK。
 - 🟢 [Cartesia Sonic Quickstart](https://docs.cartesia.ai/build-with-cartesia/tts-models/latest)：Sonic 3.6（44 种语言，带日期快照，原生话末检测），首字节低于 90 ms，面向语音智能体设计。
-- 🟢 [Deepgram Flux TTS](https://developers.deepgram.com/docs/flux-tts/overview)：Deepgram 面向语音智能体的流式 TTS（2026 年 8 月 GA），通过 `/v2/speak` 提供 WebSocket 与 REST 接入，按轮次合成、可被打断并保留跨轮上下文；Aura-2 仍可使用。
+- 🟢 [Deepgram Flux TTS](https://developers.deepgram.com/docs/flux-tts/overview)：Deepgram 面向语音智能体的流式 TTS（2026 年 8 月 GA），通过 `/v2/speak` 提供；WebSocket 接入按轮次合成、可被打断并保留跨轮上下文（REST 为无状态批处理）；Aura-2 仍可使用。
 - 🟢 [OpenAI TTS（gpt-4o-mini-tts）](https://developers.openai.com/api/docs/guides/text-to-speech)：**请立即迁移**：`gpt-4o-mini-tts`、`tts-1` 与 `tts-1-hd` 将于 2027 年 1 月 6 日停用；OpenAI 列出的替代模型是 Realtime API 上的 `gpt-realtime-2.1-mini`，它不能直接替换 `/v1/audio/speech`。
 - 🟢 [Soniox 文字转语音](https://soniox.com/docs/tts/get-started)：低延迟流式 TTS（WebSocket，另有 REST API），多语种音色；与 Soniox STT 及翻译搭配，构成单供应商实时语音到语音栈。
 - 🟢 [Gradium TTS](https://docs.gradium.ai/guides/text-to-speech)：基于 WebSocket 的流式 TTS，P50 首音频延迟 158 ms，支持五种语言的即时声音克隆。
