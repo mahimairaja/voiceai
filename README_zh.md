@@ -114,12 +114,13 @@
 | **OpenAI Realtime / GPT-Live / Gemini Live** | 实时 API | 语音到语音 |
 
 <details>
-<summary><b>21 项资源</b></summary>
+<summary><b>22 项资源</b></summary>
 
 ### 开源框架
 
 - 🟢 [LiveKit Agents：语音智能体快速入门](https://docs.livekit.io/agents/start/voice-ai/)：约 10 分钟内用 Python 或 TypeScript 跑通一个语音智能体示例，底层为 WebRTC。
 - 🟢 [Pipecat：Quickstart](https://docs.pipecat.ai/pipecat/get-started/quickstart)：通过 Pipecat CLI（`uv tool install "pipecat-ai[cli]"`，再 `pipecat init quickstart`）脚手架搭好 Deepgram + OpenAI + Cartesia 流水线；约 5 分钟内可在浏览器里对话。
+- 🟡 [livekit-any-sfu](https://github.com/shipvoicekit/livekit-any-sfu)：只改一行，即可让未经修改的 LiveKit Agents 智能体运行在其他媒体层上（目前支持 Daily 与 Cloudflare Realtime），并支持经 Twilio 的电话（两者均支持呼入，Daily 还支持呼出与转接）；通话中会忽略房间 RPC、数据流与降噪；Apache-2.0 许可，由本列表维护者开发。
 - 🔴 [Ultravox（fixie-ai/ultravox）](https://github.com/fixie-ai/ultravox)：开放权重的语音 LLM（Whisper 编码器接入 LLM 骨干；v0.7 基于 GLM-4.6，早期版本基于 Llama、Gemma、Qwen），省去独立 ASR 环节。
 - 🟡 [qwen-audio-agent](https://github.com/QwenAudio/qwen-audio-agent)：全双工语音运行时，通过 ACP 驱动编码智能体（OpenCode、Claude Code、Codex 等），支持自然打断、后台任务并行与本地唤醒词。
 - 🟡 [TEN Framework](https://github.com/TEN-framework/ten-framework)：面向实时多模态（语音、视频、文本）智能体的开源框架，ASR、LLM 与 TTS 以扩展形式可插拔；许可为 Apache 2.0 附加限制条款，由 Agora 支持。

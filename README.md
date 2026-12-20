@@ -114,12 +114,13 @@ The frameworks below all let you wire STT, an LLM, and TTS together. **For open-
 | **OpenAI Realtime / GPT-Live / Gemini Live** | Realtime API | Speech-to-speech |
 
 <details>
-<summary><b>21 resources</b></summary>
+<summary><b>22 resources</b></summary>
 
 ### Open-source frameworks
 
 - 🟢 [LiveKit Agents: Voice AI Quickstart](https://docs.livekit.io/agents/start/voice-ai/): Working assistant in <10 min via Python or TypeScript, runs on top of WebRTC.
 - 🟢 [Pipecat: Quickstart](https://docs.pipecat.ai/pipecat/get-started/quickstart): Scaffolds a Deepgram + OpenAI + Cartesia pipeline via the Pipecat CLI (`uv tool install "pipecat-ai[cli]"`, then `pipecat init quickstart`); talk to it in the browser in ~5 minutes.
+- 🟡 [livekit-any-sfu](https://github.com/shipvoicekit/livekit-any-sfu): Runs an unchanged LiveKit Agents agent on other media layers (Daily and Cloudflare Realtime today) by changing one line, including phone calls through Twilio (inbound on both, outbound and transfer on Daily); room RPC, data streams and noise cancellation are ignored on a call; Apache-2.0, built by this list's maintainer.
 - 🔴 [Ultravox (fixie-ai/ultravox)](https://github.com/fixie-ai/ultravox): Open-weight speech LLM (a Whisper encoder feeding an LLM backbone; v0.7 runs on GLM-4.6, earlier releases on Llama, Gemma, and Qwen) that skips the separate ASR stage.
 - 🟡 [qwen-audio-agent](https://github.com/QwenAudio/qwen-audio-agent): Full-duplex voice runtime that drives coding agents (OpenCode, Claude Code, Codex, and other ACP backends) with barge-in, parallel background tasks, and a local wake word.
 - 🟡 [TEN Framework](https://github.com/TEN-framework/ten-framework): Open-source framework for real-time multimodal (voice, video, text) agents with pluggable ASR, LLM, and TTS extensions; licensed Apache 2.0 with additional restrictions and backed by Agora.
