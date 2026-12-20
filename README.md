@@ -132,11 +132,11 @@ The frameworks below all let you wire STT, an LLM, and TTS together. **For open-
 ### Realtime / speech-to-speech APIs
 
 - 🟡 [OpenAI Realtime API: Guide](https://developers.openai.com/api/docs/guides/realtime): Official guide to `gpt-realtime-2.1` and `gpt-realtime-2.1-mini` (GA; configurable reasoning) over WebRTC, WebSockets, or SIP.
-- 🟡 [OpenAI GPT-Live: Guide](https://developers.openai.com/api/docs/guides/live): Full-duplex voice model (`gpt-live-1`) that listens and speaks at once, decides when to yield or interrupt, and hands reasoning and tool calls to a backend text model; over WebRTC, WebSockets, or SIP.
-- 🟡 [Google Gemini Live API: Overview](https://ai.google.dev/gemini-api/docs/live-api): Low-latency, bidirectional voice + vision agents with barge-in and tool use, on `gemini-3.8-live` (plus an Extended Thinking variant).
+- 🟡 [OpenAI GPT-Live: Guide](https://developers.openai.com/api/docs/guides/live): Full-duplex voice model (now `gpt-live-1.2`, which adds live video input; `gpt-live-1` shuts down on June 1, 2027) that listens and speaks at once, decides when to yield or interrupt, and hands reasoning and tool calls to a backend text model; over WebRTC, WebSockets, or SIP.
+- 🟡 [Google Gemini Live API: Overview](https://ai.google.dev/gemini-api/docs/live-api): Low-latency, bidirectional voice + vision agents with barge-in and tool use; `gemini-live-1` (GA, December 2026) is the production model over WebRTC or WebSocket, `gemini-4-live` adds selectable reasoning levels with async tool use, `gemini-live-duplex-1` (beta) is full duplex, and `gemini-4-live-translate` does speech-to-speech translation across 70+ languages.
 - 🟡 [Twilio ConversationRelay](https://www.twilio.com/docs/voice/conversationrelay): WebSocket bridge that handles STT/TTS so you focus on LLM logic; works with any LLM.
 - 🟡 [ThunderPhone Realtime API](https://thunderphone.com/docs/api-reference/realtime): OpenAI-Realtime-compatible speech-to-speech WebSocket for phone agents (47 languages, telephony support), with official Pipecat and LiveKit Agents plugins.
-- 🟡 [Eleven Realtime (ElevenLabs)](https://elevenlabs.io/docs/eleven-agents/guides/openai-realtime-compatibility): OpenAI-Realtime-compatible API (October 2026) with `eleven_realtime_v1_mini` and `eleven_realtime_v1_max`, a cascade of distinct models behind one WebSocket; switch an OpenAI client by changing the endpoint and key.
+- 🟡 [Eleven Realtime (ElevenLabs)](https://elevenlabs.io/docs/eleven-agents/guides/openai-realtime-compatibility): OpenAI-Realtime-compatible API (October 2026) with `eleven_realtime_v1_mini` and `eleven_realtime_v1_max`, a cascade of distinct models behind one WebSocket; a WebSocket OpenAI client can switch by changing the endpoint and key (no WebRTC, and the app captures and plays 24 kHz PCM16 audio itself).
 - 🟡 [xAI Grok Voice 3.0](https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech): Speech-to-speech model (`grok-voice-3.0`, October 2026) over WebSocket or SIP with server VAD or manual turns, uninterruptible forced messages, and 8 kHz G.711; `grok-voice-2.0` is deprecated.
 - 🟡 [PolyAI Dialog-RSN-1](https://docs.poly.ai/dialog-rsn-1/quickstart): Audio-native reasoning model for calls behind an OpenAI-Realtime-compatible WebSocket; it returns speech, or text only so you keep your own TTS voice.
 ### Vendor-neutral comparisons
@@ -155,7 +155,7 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 | Pick | Type | Best for |
 |------|------|----------|
 | **Deepgram Nova-3** | Commercial | General-purpose, 36+ languages |
-| **AssemblyAI Universal-3.5 Pro** | Commercial | Accuracy, diarization |
+| **AssemblyAI STT-3.7** | Commercial | Accuracy, diarization |
 | **Speechmatics Agent STT** | Commercial | Agent turns: names, numbers |
 | **Soniox** | Commercial | Multilingual + built-in translation |
 | **faster-whisper** | Open source | Self-hosted Whisper |
@@ -167,7 +167,7 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 ### Commercial APIs
 
 - 🟢 [Deepgram Nova-3: STT benchmarks](https://deepgram.com/learn/speech-to-text-benchmarks): Primer on WER, latency, and cost alongside Deepgram's product reference; Nova-3 spans 36+ languages with multilingual code-switching.
-- 🟡 [AssemblyAI Universal-3.5 Pro Streaming](https://www.assemblyai.com/blog/build-voice-agent-function-calling): Streaming STT walkthrough that doubles as a function-calling tutorial; Universal-3.5 Pro (July 2026) is now the flagship for streaming and async, with code-switching across 18 languages and earlier conversation turns accepted as context mid-call.
+- 🟡 [AssemblyAI STT-3.7](https://www.assemblyai.com/blog/introducing-assemblyai-stt-3-7): Flagship STT family (November 2026): `-Realtime` for live calls, `-Realtime-Agent` tuned for voice agents (short replies, numbers, and partials an agent can act on), and a batch model; 32 languages in one stream with automatic language detection.
 - 🟢 [OpenAI Speech-to-Text (gpt-transcribe / gpt-live-transcribe)](https://developers.openai.com/api/docs/guides/speech-to-text): Easiest cloud STT if you already use OpenAI; `gpt-transcribe` ($0.0045/min) and the streaming `gpt-live-transcribe` (July 2026) succeed gpt-4o-transcribe.
 - 🟢 [Cartesia Ink 2](https://docs.cartesia.ai/build-with-cartesia/stt/latest): GA streaming STT with built-in eager turn detection and noise robustness, paired with Sonic TTS for a single-vendor low-latency stack.
 - 🟢 [Soniox Speech-to-Text](https://soniox.com/docs/stt/get-started): One model spanning 60+ languages with real-time WebSocket streaming and async APIs, speaker diarization, language identification, endpoint detection, and built-in real-time speech translation (one-way or two-way).
@@ -209,7 +209,7 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 |------|------|----------|
 | **ElevenLabs** | Commercial | Quality, voice cloning |
 | **Cartesia Sonic** | Commercial | Lowest latency for agents |
-| **Deepgram Aura-2** | Commercial | Pairs with Deepgram STT |
+| **Deepgram Flux TTS** | Commercial | Pairs with Deepgram STT |
 | **Kokoro** | Open source | Tiny, CPU-friendly |
 | **Chatterbox** | Open source | Cloning + emotion control |
 
@@ -220,8 +220,8 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 
 - 🟢 [ElevenLabs Docs](https://elevenlabs.io/docs): Industry-leading quality, voice cloning, and Agents platform in one SDK.
 - 🟢 [Cartesia Sonic Quickstart](https://docs.cartesia.ai/build-with-cartesia/tts-models/latest): Sonic 3.6 (44 languages, dated snapshots, native turn detection), sub-90 ms first-byte latency, designed specifically for voice agents.
-- 🟢 [Deepgram Aura-2](https://developers.deepgram.com/docs/tts-models): Low-latency streaming TTS (Aura-2) that pairs cleanly with Deepgram STT.
-- 🟢 [OpenAI TTS (gpt-4o-mini-tts)](https://developers.openai.com/api/docs/guides/text-to-speech): Easiest plug-in TTS for the OpenAI stack, but `gpt-4o-mini-tts`, `tts-1`, and `tts-1-hd` shut down on January 6, 2027; OpenAI points new voice work to `gpt-realtime-2.1-mini`.
+- 🟢 [Deepgram Flux TTS](https://developers.deepgram.com/docs/flux-tts/overview): Deepgram's voice-agent-first streaming TTS (GA August 2026) on `/v2/speak`; the WebSocket transport is turn-based and interruptible with cross-turn context (REST is stateless batch); Aura-2 is still available.
+- 🟢 [OpenAI TTS (gpt-4o-mini-tts)](https://developers.openai.com/api/docs/guides/text-to-speech): **Migrate now:** `gpt-4o-mini-tts`, `tts-1`, and `tts-1-hd` shut down on January 6, 2027; OpenAI's listed replacement is `gpt-realtime-2.1-mini` on the Realtime API, which is not a drop-in for `/v1/audio/speech`.
 - 🟢 [Soniox Text-to-Speech](https://soniox.com/docs/tts/get-started): Low-latency streaming TTS over WebSocket with multilingual voices; pairs with Soniox STT and translation.
 - 🟢 [Gradium TTS](https://docs.gradium.ai/guides/text-to-speech): Streaming WebSocket TTS with 158 ms P50 time to first audio and instant voice cloning in five languages.
 - 🟢 [Gandr TTS](https://gandr.ai/docs): Streaming TTS over SSE or WebSocket with 116 ms p50 time to first audio (vendor figure), six multilingual voices across 23 languages, and watermarked output; ships LiveKit Agents and Pipecat integrations.
@@ -264,7 +264,7 @@ A voice agent's perceived intelligence is bounded by **how fast the LLM streams 
 ### Speech-to-speech models
 
 - 🟡 [OpenAI Realtime API guide](https://developers.openai.com/api/docs/guides/realtime): Flagship S2S product with WebRTC/WebSocket transport (`gpt-realtime-2.1`, GA).
-- 🟡 [Google Gemini Live](https://ai.google.dev/gemini-api/docs/live-api): Real-time multimodal voice/video with barge-in and broad language support, on `gemini-3.8-live`.
+- 🟡 [Google Gemini Live](https://ai.google.dev/gemini-api/docs/live-api): Real-time multimodal voice/video with barge-in and 70+ languages on `gemini-live-1`, with the full-duplex `gemini-live-duplex-1` in beta.
 - 🔴 [Moshi (kyutai-labs)](https://github.com/kyutai-labs/moshi): Open full-duplex speech-text foundation model (~200 ms, Mimi codec). Kyutai's broader stack now includes Unmute (cascaded STT+LLM+TTS with tool use), Kyutai STT/TTS, and Hibiki (streaming translation).
 - 🔴 [NVIDIA NemotronLabs VoiceChat 11B](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B): Open-weight English full-duplex speech model (August 2026) with tool calling and about 450 ms turn-taking (vendor figure); weights under the OpenMDW 1.1 license, inference code in NeMo Speech.
 - 🟡 [Speech-to-Speech Models in 2026: Three Architectural Bets (Krzysztof Sopyla)](https://ai.ksopyla.com/posts/voice-to-voice-models-2026-review/): Vendor-neutral comparison of full-duplex (Moshi), near-duplex multimodal (Qwen-Omni), and cascade approaches, with FullDuplexBench numbers and tradeoffs.
@@ -498,7 +498,7 @@ If you're shipping a voice agent in 2026, **disclosure and consent are no longer
 <summary><b>12 resources</b></summary>
 
 - 🟢 [FCC: AI-Generated Voices in Robocalls Illegal (Feb 2024)](https://www.fcc.gov/document/fcc-makes-ai-generated-voices-robocalls-illegal): The landmark TCPA ruling every U.S. voice-agent dev must read.
-- 🟡 [EU AI Act: Article 50 (Transparency for Deepfakes & AI Interactions)](https://artificialintelligenceact.eu/article/50/): Authoritative text of EU disclosure rules; the obligations have applied since 2 August 2026 (generative systems already on the market before then have until 2 December 2026 for the Article 50(2) machine-readable marking duty).
+- 🟡 [EU AI Act: Article 50 (Transparency for Deepfakes & AI Interactions)](https://artificialintelligenceact.eu/article/50/): Authoritative text of EU disclosure rules; the obligations have applied since 2 August 2026 (the only grace period, for the Article 50(2) machine-readable marking duty on generative systems already on the market, ended on 2 December 2026).
 - 🟡 [European Commission: Guidelines on Article 50 Transparency Obligations](https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems): Official non-binding guidelines (20 July 2026) on when users must be told they are talking to an AI, how to mark synthetic audio, and how to label deep fakes.
 - 🟡 [European Commission: Code of Practice on AI-Generated Content](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content): Official EU implementation guidance on watermarking and labelling; the finalized Code was published on 10 June 2026.
 - 🟡 [Digital Omnibus on AI: Regulation (EU) 2026/1744 (EUR-Lex)](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng): In force since 27 July 2026; delays high-risk AI Act obligations to 2027 and 2028 but leaves the Article 50 disclosure rules on their 2 August 2026 schedule.
