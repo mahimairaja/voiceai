@@ -82,6 +82,14 @@ The README you're reading collects the field's best free resources. The book is 
 
 Start here. These resources establish the **mental model of the voice agent pipeline** and the latency budget you'll fight for the rest of your career.
 
+Voice agents are built in one of **three architectures**. Most production agents still run a cascaded pipeline; the newest realtime models use the third.
+
+| Architecture | How it works | Trade-off |
+|------|------|------|
+| **Cascaded pipeline** | Streaming STT, then an LLM, then streaming TTS | Most control and vendor choice; latency adds up at each hop |
+| **Speech-to-speech** | One model hears audio and speaks back | Lowest latency and keeps tone of voice; less control and harder to debug |
+| **Duplex front-end + backend** | A fast full-duplex voice model stays on the call and hands reasoning and tool calls to a larger model | Keeps talking while work runs in the background (for example GPT-Live); newest and least mature |
+
 <details>
 <summary><b>6 resources</b></summary>
 
@@ -96,7 +104,7 @@ Start here. These resources establish the **mental model of the voice agent pipe
 
 ## 🧩 2. Frameworks and orchestration platforms
 
-The frameworks below all let you wire STT, an LLM, and TTS together. **For open-source production work, LiveKit Agents and Pipecat are the two safest bets**; for managed dashboards, Vapi, Retell, and Bland win on time-to-first-call.
+The frameworks below all let you wire STT, an LLM, and TTS together. **For open-source production work, LiveKit Agents and Pipecat are the two safest bets**; for managed dashboards, Vapi, Retell, and Bland win on time-to-first-call. The **OpenAI Realtime API has also become a shared interface**: ElevenLabs, ThunderPhone, and PolyAI offer compatible endpoints, so for a WebSocket client, switching speech-to-speech providers often means changing only the endpoint and key (WebRTC support and audio formats vary by provider).
 
 | Pick | Type | Best for |
 |------|------|----------|
@@ -420,7 +428,7 @@ You'll rarely train from scratch, but knowing **which dataset a model was traine
 These are the **landmark papers behind the models you'll actually use**. Read the Whisper and Common Voice papers first: they're unusually approachable.
 
 <details>
-<summary><b>10 resources</b></summary>
+<summary><b>12 resources</b></summary>
 
 - 🟡 [Whisper: Robust Speech Recognition via Large-Scale Weak Supervision (2022)](https://arxiv.org/abs/2212.04356): Behind the most popular open ASR model; unusually clear prose for an ML paper.
 - 🟢 [HuggingFace Whisper fine-tuning blog (companion)](https://huggingface.co/blog/fine-tune-whisper): Hands-on walkthrough that lets you "feel" the Whisper paper in code.
@@ -432,6 +440,8 @@ These are the **landmark papers behind the models you'll actually use**. Read th
 - 🔴 [Moshi: A Speech-Text Foundation Model for Real-Time Dialogue (2024)](https://arxiv.org/abs/2410.00037): The first real-time full-duplex spoken LLM; introduces the Mimi codec and the "Inner Monologue" method (time-aligned text before audio tokens).
 - 🟡 [Open ASR Leaderboard preprint (2025)](https://arxiv.org/abs/2510.06961): Reproducible benchmark of 60+ ASR models across 11 datasets; the modern landscape map.
 - 🟡 [Full-Duplex-Bench: Evaluating Full-Duplex Spoken Dialogue Models on Turn-Taking (2025)](https://arxiv.org/abs/2503.04721): A reproducible benchmark for interruption handling and turn-taking in speech-to-speech models.
+- 🟡 [A Frontend-Backend Architecture for Tool Calls in Full-Duplex Speech Models (2026)](https://arxiv.org/abs/2609.19334): A duplex voice model hands tool calls to a text LLM backend and speaks the result, keeping turn-taking and interruption handling intact.
+- 🟡 [Full-Duplex-Bench-v3: Tool Use Under Real-World Disfluency (2026)](https://arxiv.org/abs/2604.04847): Tests GPT-Realtime, Gemini Live, Grok, Ultravox, and a cascaded pipeline on multi-step tool calls with real human speech; self-corrections and multi-step reasoning remain the most consistent failures.
 
 </details>
 

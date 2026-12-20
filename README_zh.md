@@ -82,6 +82,14 @@
 
 从这里开始。下列资源帮你建立**语音智能体流水线的心智模型**，以及职业生涯里会持续打交道的**延迟预算**。
 
+语音智能体通常采用以下**三种架构**之一。多数生产环境中的智能体仍在使用级联流水线；最新的实时模型采用第三种。
+
+| 架构 | 工作方式 | 取舍 |
+|------|------|------|
+| **级联流水线** | 流式 STT，再接 LLM，再接流式 TTS | 可控性最强、厂商可自由组合；每一跳都会累积延迟 |
+| **语音到语音** | 由单个模型听取音频并直接用语音回答 | 延迟最低且保留语气；可控性较弱，也更难调试 |
+| **双工前端 + 后端** | 快速的全双工语音模型留在通话中，把推理与工具调用交给更大的模型 | 后台执行任务时仍能继续对话（例如 GPT-Live）；最新、也最不成熟 |
+
 <details>
 <summary><b>6 项资源</b></summary>
 
@@ -96,7 +104,7 @@
 
 ## 🧩 2. 框架与编排平台
 
-下列框架都能把 STT、LLM 与 TTS 串起来。**若走开源生产路线，LiveKit Agents 与 Pipecat 通常是最稳妥的两款框架**；若偏好托管控制台，Vapi、Retell、Bland 在「从 0 到第一次通话」上非常省时。
+下列框架都能把 STT、LLM 与 TTS 串起来。**若走开源生产路线，LiveKit Agents 与 Pipecat 通常是最稳妥的两款框架**；若偏好托管控制台，Vapi、Retell、Bland 在「从 0 到第一次通话」上非常省时。**OpenAI Realtime API 也已成为通用接口**：ElevenLabs、ThunderPhone 与 PolyAI 都提供兼容端点，对于 WebSocket 客户端，切换语音到语音服务商往往只需更换端点与密钥（各服务商对 WebRTC 的支持与音频格式要求不同）。
 
 | 推荐 | 类型 | 适合 |
 |------|------|------|
@@ -420,7 +428,7 @@
 这些是**你实际会用到的模型背后的里程碑论文**。建议先看 Whisper 与 Common Voice 两篇：文笔在机器学习论文里算格外友好。
 
 <details>
-<summary><b>10 项资源</b></summary>
+<summary><b>12 项资源</b></summary>
 
 - 🟡 [Whisper：Robust Speech Recognition via Large-Scale Weak Supervision（2022）](https://arxiv.org/abs/2212.04356)：最流行的开源 ASR 背后；行文比一般 ML 论文清晰。
 - 🟢 [HuggingFace Whisper 微调博文（配套）](https://huggingface.co/blog/fine-tune-whisper)：动手走一遍，用代码「感受」Whisper 论文。
@@ -432,6 +440,8 @@
 - 🔴 [Moshi: A Speech-Text Foundation Model for Real-Time Dialogue（2024）](https://arxiv.org/abs/2410.00037)：首个实时全双工口语 LLM；提出 Mimi 编解码与「内心独白」（Inner Monologue，在音频 token 之前对齐输出时间戳文本）方法。
 - 🟡 [Open ASR Leaderboard preprint（2025）](https://arxiv.org/abs/2510.06961)：60+ 模型、11 个数据集的可复现基准；可作为当前开源 ASR 格局的全景参考。
 - 🟡 [Full-Duplex-Bench: Evaluating Full-Duplex Spoken Dialogue Models on Turn-Taking（2025）](https://arxiv.org/abs/2503.04721)：用于评测语音到语音模型中打断处理与话轮转换的可复现基准。
+- 🟡 [A Frontend-Backend Architecture for Tool Calls in Full-Duplex Speech Models（2026）](https://arxiv.org/abs/2609.19334)：全双工语音模型把工具调用交给文本 LLM 后端并播报结果，同时保留话轮转换与打断处理。
+- 🟡 [Full-Duplex-Bench-v3: Tool Use Under Real-World Disfluency（2026）](https://arxiv.org/abs/2604.04847)：用真实人声测试 GPT-Realtime、Gemini Live、Grok、Ultravox 与级联流水线的多步工具调用；自我更正与多步推理仍是最常见的失败点。
 
 </details>
 
