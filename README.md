@@ -104,7 +104,7 @@ Voice agents are built in one of **three architectures**. Most production agents
 
 ## 🧩 2. Frameworks and orchestration platforms
 
-The frameworks below all let you wire STT, an LLM, and TTS together. **For open-source production work, LiveKit Agents and Pipecat are the two safest bets**; for managed dashboards, Vapi, Retell, and Bland win on time-to-first-call. The **OpenAI Realtime API has also become a shared interface**: ElevenLabs, ThunderPhone, and PolyAI offer compatible endpoints, so switching speech-to-speech providers often means changing only the endpoint and key.
+The frameworks below all let you wire STT, an LLM, and TTS together. **For open-source production work, LiveKit Agents and Pipecat are the two safest bets**; for managed dashboards, Vapi, Retell, and Bland win on time-to-first-call. The **OpenAI Realtime API has also become a shared interface**: ElevenLabs, ThunderPhone, and PolyAI offer compatible endpoints, so for a WebSocket client, switching speech-to-speech providers often means changing only the endpoint and key (WebRTC support and audio formats vary by provider).
 
 | Pick | Type | Best for |
 |------|------|----------|

@@ -104,7 +104,7 @@
 
 ## 🧩 2. 框架与编排平台
 
-下列框架都能把 STT、LLM 与 TTS 串起来。**若走开源生产路线，LiveKit Agents 与 Pipecat 通常是最稳妥的两款框架**；若偏好托管控制台，Vapi、Retell、Bland 在「从 0 到第一次通话」上非常省时。**OpenAI Realtime API 也已成为通用接口**：ElevenLabs、ThunderPhone 与 PolyAI 都提供兼容端点，切换语音到语音服务商往往只需更换端点与密钥。
+下列框架都能把 STT、LLM 与 TTS 串起来。**若走开源生产路线，LiveKit Agents 与 Pipecat 通常是最稳妥的两款框架**；若偏好托管控制台，Vapi、Retell、Bland 在「从 0 到第一次通话」上非常省时。**OpenAI Realtime API 也已成为通用接口**：ElevenLabs、ThunderPhone 与 PolyAI 都提供兼容端点，对于 WebSocket 客户端，切换语音到语音服务商往往只需更换端点与密钥（各服务商对 WebRTC 的支持与音频格式要求不同）。
 
 | 推荐 | 类型 | 适合 |
 |------|------|------|
