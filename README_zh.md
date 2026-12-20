@@ -114,13 +114,14 @@
 | **OpenAI Realtime / GPT-Live / Gemini Live** | 实时 API | 语音到语音 |
 
 <details>
-<summary><b>22 项资源</b></summary>
+<summary><b>24 项资源</b></summary>
 
 ### 开源框架
 
 - 🟢 [LiveKit Agents：语音智能体快速入门](https://docs.livekit.io/agents/start/voice-ai/)：约 10 分钟内用 Python 或 TypeScript 跑通一个语音智能体示例，底层为 WebRTC。
 - 🟢 [Pipecat：Quickstart](https://docs.pipecat.ai/pipecat/get-started/quickstart)：通过 Pipecat CLI（`uv tool install "pipecat-ai[cli]"`，再 `pipecat init quickstart`）脚手架搭好 Deepgram + OpenAI + Cartesia 流水线；约 5 分钟内可在浏览器里对话。
 - 🟡 [livekit-any-sfu](https://github.com/shipvoicekit/livekit-any-sfu)：只改一行，即可让未经修改的 LiveKit Agents 智能体运行在其他媒体层上（目前支持 Daily 与 Cloudflare Realtime），并支持经 Twilio 的电话（两者均支持呼入，Daily 还支持呼出与转接）；通话中会忽略房间 RPC、数据流与降噪；Apache-2.0 许可，由本列表维护者开发。
+- 🟡 [Real-time Context Standard（RCS）](https://docs.pipecat.ai/api-reference/standards/real-time-context-standard)：由 Deepgram 与 Pipecat 团队共同制定的开放标准，在同一文本流中于 STT、LLM 与 TTS 之间传递用户的语气以及回复应有的说法；RCS 0.1（2026 年 10 月）为 alpha 版，可能出现不向后兼容的变更。
 - 🔴 [Ultravox（fixie-ai/ultravox）](https://github.com/fixie-ai/ultravox)：开放权重的语音 LLM（Whisper 编码器接入 LLM 骨干；v0.7 基于 GLM-4.6，早期版本基于 Llama、Gemma、Qwen），省去独立 ASR 环节。
 - 🟡 [qwen-audio-agent](https://github.com/QwenAudio/qwen-audio-agent)：全双工语音运行时，通过 ACP 驱动编码智能体（OpenCode、Claude Code、Codex 等），支持自然打断、后台任务并行与本地唤醒词。
 - 🟡 [TEN Framework](https://github.com/TEN-framework/ten-framework)：面向实时多模态（语音、视频、文本）智能体的开源框架，ASR、LLM 与 TTS 以扩展形式可插拔；许可为 Apache 2.0 附加限制条款，由 Agora 支持。
@@ -138,6 +139,7 @@
 - 🟡 [Twilio ConversationRelay](https://www.twilio.com/docs/voice/conversationrelay)：WebSocket 桥接，托管 STT/TTS，你专注 LLM 逻辑；可与任意 LLM 配合。
 - 🟡 [ThunderPhone Realtime API](https://thunderphone.com/docs/api-reference/realtime)：兼容 OpenAI Realtime 协议的语音到语音 WebSocket，面向电话智能体（47 种语言、支持电话接入），提供 Pipecat 与 LiveKit Agents 官方插件。
 - 🟡 [Eleven Realtime（ElevenLabs）](https://elevenlabs.io/docs/eleven-agents/guides/openai-realtime-compatibility)：兼容 OpenAI Realtime 协议的 API（2026 年 10 月），提供 `eleven_realtime_v1_mini` 与 `eleven_realtime_v1_max`，在同一个 WebSocket 后面串联多个独立模型；使用 WebSocket 的 OpenAI 客户端只需更换端点与密钥即可切换（不支持 WebRTC，应用需自行采集与播放 24 kHz PCM16 音频）。
+- 🟡 [Meta Muse Realtime Voice](https://dev.meta.ai/docs/muse-realtime-voice)：Meta Model API 上的语音到语音模型（2026 年 12 月，`muse-realtime-voice-1.0`，按会话时长每分钟 $0.02），在继续对话的同时把查询与工具调用交给你自己的智能体或 Muse 模型；支持 11 种语言，仅限 WebSocket，采用轮流对话而非全双工；也可在 LiveKit Agents 与 Pipecat 中使用。
 - 🟡 [xAI Grok Voice 3.0](https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech)：语音到语音模型（`grok-voice-3.0`，2026 年 10 月），支持 WebSocket 或 SIP、服务端 VAD 或手动轮次、不可打断的强制消息以及 8 kHz G.711；`grok-voice-2.0` 已弃用。
 - 🟡 [PolyAI Dialog-RSN-1](https://docs.poly.ai/dialog-rsn-1/quickstart)：直接基于通话音频推理的对话模型，提供兼容 OpenAI Realtime 协议的 WebSocket；可返回语音，也可只返回文本，以便沿用你自己的 TTS 音色。
 ### 厂商中立对比
@@ -163,7 +165,7 @@
 | **NVIDIA Parakeet（NeMo）** | 开源 | 榜单前列准确率 |
 
 <details>
-<summary><b>28 项资源</b></summary>
+<summary><b>30 项资源</b></summary>
 
 ### 商业 API
 
@@ -177,7 +179,9 @@
 - 🟡 [Gladia Solaria-3](https://www.gladia.io/blog/solaria-3-speech-to-text-model-for-european-languages)：面向嘈杂、多说话人欧洲商务音频优化的 STT（英语生产音频 WER 9.6%）。
 - 🟢 [Gradium STT](https://docs.gradium.ai/guides/speech-to-text)：内置语义 VAD 的流式 STT：每 80 ms 的 step 消息携带话末概率，便于智能体判断说话人是否讲完。
 - 🟡 [Meta Muse Voice Transcribe](https://developer.meta.com/ai/models/muse-voice-transcribe/)：单个流式模型同时完成 ASR、说话人分离（20+ 人）与端点检测，覆盖 25 种语言并支持混说（2026 年 9 月）；在 Pipecat 流式基准中准确率最高，但 P95 最终化时延较慢。
-- 🟢 [Gemini 3.5 Transcribe](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-transcribe)：Google 专用 STT（2026 年 8 月），提供批处理模型与流式 Live API 模型（`gemini-3.5-transcribe-live`，预览版），覆盖 85+ 种语言。
+- 🟢 [Gemini Transcribe 1](https://ai.google.dev/gemini-api/docs/transcribe)：Google 专用 STT（2026 年 12 月），可直接替换 Gemini 3.5 Transcribe：批处理 `gemini-transcribe-1`（93 种语言、话者分离、词级时间戳）与 Live API 上的流式 `gemini-transcribe-live-1`（88 种语言，针对 8 kHz 与 16 kHz 电话音频优化）。
+- 🟢 [ElevenLabs Scribe v3 与 Scribe v3 Live](https://elevenlabs.io/docs/overview/capabilities/speech-to-text)：批处理（`scribe_v3`）与流式（`scribe_v3_live`）STT（2026 年 11 月），覆盖 90+ 种语言；Live 模型新增话轮预测与句中语种切换，延迟约 150 ms，语义 WER 比 Scribe v2 Realtime 低 44%（厂商数据）。
+- 🟡 [Cohere Transcribe 2 与 Transcribe 2 Nano](https://docs.cohere.com/docs/transcribe)：开放权重（Apache-2.0）的批处理 ASR（2026 年 12 月），提供 2B 与 450M 两种规模，覆盖 14 种语言，支持词级时间戳、语种检测以及逐字或清理后的转写；Nano 模型面向边缘设备。
 - 🟢 [Mistral Voxtral Transcribe 3](https://docs.mistral.ai/studio/audio/speech-to-text/overview)：批处理 Small 与 Mini 模型覆盖 50+ 种语言，最低 $0.0035/分钟；另有流式模型 `voxtral-mini-transcribe-realtime-3-0`，延迟低于 500 ms（厂商数据），价格 $0.008/分钟（2026 年 10 月）。
 - 🟢 [Velma Transcribe（Modulate）](https://docs.modulate.ai/quickstart)：支持批量与流式的语音转文字 API，内置说话人分离、情绪与口音检测。
 ### 开源
@@ -219,7 +223,7 @@
 
 ### 商业 API
 
-- 🟢 [ElevenLabs 文档](https://elevenlabs.io/docs)：业界领先音质、声音克隆与 Agents 平台同属一套 SDK。
+- 🟢 [ElevenLabs 文档](https://elevenlabs.io/docs)：TTS、声音克隆与 Agents 平台同属一套 SDK；当前 TTS 模型为 Eleven v4（`eleven_v4`）与实时版 Eleven v4 Turbo（`eleven_v4_turbo`，推理延迟中位数约 100 ms，厂商数据），均覆盖 90+ 种语言（2026 年 9 月）。
 - 🟢 [Cartesia Sonic Quickstart](https://docs.cartesia.ai/build-with-cartesia/tts-models/latest)：Sonic 3.6（44 种语言，带日期快照，原生话末检测），首字节低于 90 ms，面向语音智能体设计。
 - 🟢 [Deepgram Flux TTS](https://developers.deepgram.com/docs/flux-tts/overview)：Deepgram 面向语音智能体的流式 TTS（2026 年 8 月 GA），通过 `/v2/speak` 提供；WebSocket 接入按轮次合成、可被打断并保留跨轮上下文（REST 为无状态批处理）；Aura-2 仍可使用。
 - 🟢 [OpenAI TTS（gpt-4o-mini-tts）](https://developers.openai.com/api/docs/guides/text-to-speech)：**请立即迁移**：`gpt-4o-mini-tts`、`tts-1` 与 `tts-1-hd` 将于 2027 年 1 月 6 日停用；OpenAI 列出的替代模型是 Realtime API 上的 `gpt-realtime-2.1-mini`，它不能直接替换 `/v1/audio/speech`。
@@ -291,7 +295,7 @@
 - 🟡 [TEN Turn Detection](https://github.com/ten-framework/ten-turn-detection)：预测说话人何时说完一轮的模型，让与语音智能体的对话更自然；由声网支持，请查看许可条款。
 - 🟢 [Silero VAD](https://github.com/snakers4/silero-vad)：MIT 许可的预训练 VAD；CPU 上每个音频处理块可低至 1 ms 以内。LiveKit 与 Pipecat 中的事实标准。
 - 🟡 [LiveKit Turn Detector v1.0](https://livekit.com/blog/solving-end-of-turn-detection)：音频原生的话末检测模型（语义 + 声学融合，无需转写），覆盖 14 种语言；现为 LiveKit 默认。
-- 🟡 [Deepgram Flux](https://deepgram.com/learn/fluxing-conversational-state-and-speech-to-text)：内置话末检测的一体化对话式 STT（英文话末检测中位数 <300 ms；Flux Multilingual 新增 10 种语言并支持通话中切换），与 Deepgram 的 Voice Agent API 集成；把 STT 与话轮检测合并到单个模型中。
+- 🟡 [Deepgram Flux](https://deepgram.com/learn/fluxing-conversational-state-and-speech-to-text)：内置话末检测的一体化对话式 STT（英文话末检测中位数 <300 ms）；Flux v1.5（2026 年 12 月，通过 `flux-general-en-v1.5` 或 `flux-general-multi-v1.5` 选用）以先前话轮作为上下文，并把 Flux Multilingual 从 10 种语言扩展到 55 种；与 Deepgram 的 Voice Agent API 集成；把 STT 与话轮检测合并到单个模型中。
 - 🟡 [Pipecat Smart Turn v3.2](https://www.daily.co/blog/smart-turn-v3-2-handling-noisy-environments-and-short-responses/)：开源（BSD-2）音频原生话轮检测，覆盖 23 种语言；8 MB 的 int8 CPU 版在高速 CPU 上约 10 ms，对背景噪声与简短回答的处理更好。
 - 🟡 [pipecat-ai/smart-turn](https://github.com/pipecat-ai/smart-turn)：模型代码、训练脚本与集成示例（约 8M 参数，Whisper-Tiny 基座）。
 - 🟡 [Krisp Turn-Taking v2（VIVA SDK）](https://krisp.ai/blog/krisp-turn-taking-v2-voice-ai-viva-sdk/)：商业纯音频话轮模型，带打断预测，可区分插话与附和；可与任意 STT/LLM/TTS 栈搭配使用。
@@ -397,7 +401,7 @@
 <summary><b>7 项资源</b></summary>
 
 - 🟢→🔴 [livekit/agents](https://github.com/livekit/agents)：旗舰级开源 Python/Node 生产语音智能体框架（小贴士：搭配 LiveKit Docs MCP server 与 Agent Skill 可获得 AI 辅助开发）。
-- 🟢→🔴 [pipecat-ai/pipecat](https://github.com/pipecat-ai/pipecat)：厂商中立，含 80+ STT/LLM/TTS 服务集成。
+- 🟢→🔴 [pipecat-ai/pipecat](https://github.com/pipecat-ai/pipecat)：厂商中立、采用 BSD-2 许可的框架，含 200+ 服务集成；Deepgram 于 2026 年 10 月收购其开发方 Daily，并正在成立独立的 Pipecat Foundation 来主导其发展。
 - 🟢 [livekit-examples/agent-starter-python](https://github.com/livekit-examples/agent-starter-python)：生产向 starter：Dockerfile、在 CI 中运行的对话仿真、多语言话轮检测与核心插件。
 - 🟢 [livekit-examples（组织）](https://github.com/livekit-examples)：LiveKit 官方 Python/React/Swift/Android 示例集合。
 - 🟢→🟡 [pipecat-ai/pipecat-examples](https://github.com/pipecat-ai/pipecat-examples)：按键说话、WebSocket、电话与多模态等示例。
@@ -496,9 +500,10 @@
 若在 2026 年对外发布语音智能体，**披露与同意已不再是可选项**。欧盟《人工智能法》Article 50 自 2026 年 8 月 2 日起适用，FCC 也已将 AI 语音认定为 TCPA 下的人工语音。
 
 <details>
-<summary><b>12 项资源</b></summary>
+<summary><b>13 项资源</b></summary>
 
 - 🟢 [FCC：AI-Generated Voices in Robocalls Illegal（2024 年 2 月）](https://www.fcc.gov/document/fcc-makes-ai-generated-voices-robocalls-illegal)：TCPA 里程碑裁定，美国语音智能体开发者应读。
+- 🟡 [FCC：Proposed AI-Generated Call Disclosure Rules（Federal Register，2024 年 9 月）](https://www.govinfo.gov/content/pkg/FR-2024-09-10/html/2024-19028.htm)：拟要求在每通电话开头说明使用了 AI；目前仍只是提案（FCC 监管议程将其下一步列为未定，截至 2026 年 12 月尚未发布最终规则），可提前准备，但不要当作现行法律引用。
 - 🟡 [EU AI Act：Article 50（深度伪造与 AI 交互的透明度）](https://artificialintelligenceact.eu/article/50/)：欧盟披露规则权威条文；相关义务自 2026 年 8 月 2 日起适用（唯一的宽限期仅针对已上市生成式系统的 Article 50(2) 机器可读标识义务，已于 2026 年 12 月 2 日结束）。
 - 🟡 [European Commission：Guidelines on Article 50 Transparency Obligations](https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems)：官方非约束性指南（2026 年 7 月 20 日），说明何时须告知用户正在与 AI 对话、如何标识合成音频以及如何标注深度伪造。
 - 🟡 [European Commission：Code of Practice on AI-Generated Content](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content)：官方实施指引：水印与标注；最终版《行为准则》已于 2026 年 6 月 10 日发布。
@@ -524,7 +529,7 @@
 - [Deepgram Learn](https://deepgram.com/learn)：STT/TTS、语音智能体设计、评测与流水线架构教程。
 - [Cartesia Blog](https://cartesia.ai/blog)：状态空间 TTS、Sonic 发布与年度「State of Voice AI」。
 - [ElevenLabs Blog](https://elevenlabs.io/blog)：产品与研发公告及实现笔记。
-- [Daily.co Blog（Pipecat）](https://www.daily.co/blog/)：Pipecat 维护者关于扩展与功能的文章。
+- [Daily.co Blog（Pipecat）](https://www.daily.co/blog/)：Pipecat 维护者（Daily 自 2026 年 10 月起属于 Deepgram）关于扩展与功能的文章。
 - [Voice AI & Voice Agents：图解入门](https://voiceaiandvoiceagents.com/)：免费、持续更新的长文入门。
 - [Voice AI Space](https://www.voiceaispace.com/)：厂商中立的语音 AI 生态枢纽：精选产品与工具目录、Voice AI Newsroom、教程与仓库、招聘版块以及社区聚会。
 - [Voice AI Newsletter（Krisp）](https://voice-ai-newsletter.krisp.ai/)：「Future of Voice AI」创始人访谈系列。
