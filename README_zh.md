@@ -132,11 +132,11 @@
 ### 实时 / 语音到语音 API
 
 - 🟡 [OpenAI Realtime API：指南](https://developers.openai.com/api/docs/guides/realtime)：`gpt-realtime-2.1` 与 `gpt-realtime-2.1-mini`（GA；可配置推理）通过 WebRTC、WebSocket 或 SIP 接入的官方说明。
-- 🟡 [OpenAI GPT-Live：指南](https://developers.openai.com/api/docs/guides/live)：全双工语音模型（`gpt-live-1`），可同时听与说、自行决定何时让出或打断，并把推理与工具调用交给后端文本模型；支持 WebRTC、WebSocket 或 SIP 接入。
-- 🟡 [Google Gemini Live API：概览](https://ai.google.dev/gemini-api/docs/live-api)：低延迟双向语音 + 视觉，支持插话（barge-in）与工具调用，基于 `gemini-3.8-live`（另有 Extended Thinking 版本）。
+- 🟡 [OpenAI GPT-Live：指南](https://developers.openai.com/api/docs/guides/live)：全双工语音模型（当前为 `gpt-live-1.2`，新增实时视频输入；`gpt-live-1` 将于 2027 年 6 月 1 日停用），可同时听与说、自行决定何时让出或打断，并把推理与工具调用交给后端文本模型；支持 WebRTC、WebSocket 或 SIP 接入。
+- 🟡 [Google Gemini Live API：概览](https://ai.google.dev/gemini-api/docs/live-api)：低延迟双向语音 + 视觉，支持插话（barge-in）与工具调用；`gemini-live-1`（2026 年 12 月 GA）是可通过 WebRTC 或 WebSocket 接入的生产模型，`gemini-4-live` 可选推理档位并支持异步工具调用，`gemini-live-duplex-1`（测试版）为全双工，`gemini-4-live-translate` 支持 70 多种语言的语音到语音翻译。
 - 🟡 [Twilio ConversationRelay](https://www.twilio.com/docs/voice/conversationrelay)：WebSocket 桥接，托管 STT/TTS，你专注 LLM 逻辑；可与任意 LLM 配合。
 - 🟡 [ThunderPhone Realtime API](https://thunderphone.com/docs/api-reference/realtime)：兼容 OpenAI Realtime 协议的语音到语音 WebSocket，面向电话智能体（47 种语言、支持电话接入），提供 Pipecat 与 LiveKit Agents 官方插件。
-- 🟡 [Eleven Realtime（ElevenLabs）](https://elevenlabs.io/docs/eleven-agents/guides/openai-realtime-compatibility)：兼容 OpenAI Realtime 协议的 API（2026 年 10 月），提供 `eleven_realtime_v1_mini` 与 `eleven_realtime_v1_max`，在同一个 WebSocket 后面串联多个独立模型；OpenAI 客户端只需更换端点与密钥即可切换。
+- 🟡 [Eleven Realtime（ElevenLabs）](https://elevenlabs.io/docs/eleven-agents/guides/openai-realtime-compatibility)：兼容 OpenAI Realtime 协议的 API（2026 年 10 月），提供 `eleven_realtime_v1_mini` 与 `eleven_realtime_v1_max`，在同一个 WebSocket 后面串联多个独立模型；使用 WebSocket 的 OpenAI 客户端只需更换端点与密钥即可切换（不支持 WebRTC，应用需自行采集与播放 24 kHz PCM16 音频）。
 - 🟡 [xAI Grok Voice 3.0](https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech)：语音到语音模型（`grok-voice-3.0`，2026 年 10 月），支持 WebSocket 或 SIP、服务端 VAD 或手动轮次、不可打断的强制消息以及 8 kHz G.711；`grok-voice-2.0` 已弃用。
 - 🟡 [PolyAI Dialog-RSN-1](https://docs.poly.ai/dialog-rsn-1/quickstart)：直接基于通话音频推理的对话模型，提供兼容 OpenAI Realtime 协议的 WebSocket；可返回语音，也可只返回文本，以便沿用你自己的 TTS 音色。
 ### 厂商中立对比
@@ -155,7 +155,7 @@
 | 推荐 | 类型 | 适合 |
 |------|------|------|
 | **Deepgram Nova-3** | 商业 | 通用，36+ 种语言 |
-| **AssemblyAI Universal-3.5 Pro** | 商业 | 准确率、话者分离 |
+| **AssemblyAI STT-3.7** | 商业 | 准确率、话者分离 |
 | **Speechmatics Agent STT** | 商业 | 智能体话轮：姓名、数字 |
 | **Soniox** | 商业 | 多语言 + 内置翻译 |
 | **faster-whisper** | 开源 | 自托管 Whisper |
@@ -167,7 +167,7 @@
 ### 商业 API
 
 - 🟢 [Deepgram Nova-3：STT 基准](https://deepgram.com/learn/speech-to-text-benchmarks)：在 WER、延迟与成本语境下介绍 Deepgram 产品；Nova-3 覆盖 36+ 种语言，并支持多语种混说（code-switching）。
-- 🟡 [AssemblyAI Universal-3.5 Pro Streaming](https://www.assemblyai.com/blog/build-voice-agent-function-calling)：流式 STT 教程，同时可作为 function calling 示例；Universal-3.5 Pro（2026 年 7 月）现为流式与异步的旗舰，支持 18 种语言混说，并可在通话中接收此前的对话轮次作为上下文。
+- 🟡 [AssemblyAI STT-3.7](https://www.assemblyai.com/blog/introducing-assemblyai-stt-3-7)：旗舰 STT 系列（2026 年 11 月）：`-Realtime` 用于实时通话，`-Realtime-Agent` 针对语音智能体优化（简短回答、数字以及智能体可据以行动的中间结果），另有批处理模型；单一流内支持 32 种语言并自动识别语种。
 - 🟢 [OpenAI Speech-to-Text（gpt-transcribe / gpt-live-transcribe）](https://developers.openai.com/api/docs/guides/speech-to-text)：若已用 OpenAI，这是最容易上手的云端 STT；`gpt-transcribe`（$0.0045/分钟）与流式 `gpt-live-transcribe`（2026 年 7 月）接替 gpt-4o-transcribe。
 - 🟢 [Cartesia Ink 2](https://docs.cartesia.ai/build-with-cartesia/stt/latest)：已 GA 的流式 STT，内置急速话末检测与抗噪能力，搭配 Sonic TTS 组成单供应商低延迟栈。
 - 🟢 [Soniox 语音转文字](https://soniox.com/docs/stt/get-started)：单模型覆盖 60+ 种语言，提供实时 WebSocket 流式与异步 API，支持话者分离、语种识别、话末检测，并内置实时语音翻译（单向或双向）。
@@ -209,7 +209,7 @@
 |------|------|------|
 | **ElevenLabs** | 商业 | 音质、声音克隆 |
 | **Cartesia Sonic** | 商业 | 面向智能体的最低延迟 |
-| **Deepgram Aura-2** | 商业 | 与 Deepgram STT 搭配 |
+| **Deepgram Flux TTS** | 商业 | 与 Deepgram STT 搭配 |
 | **Kokoro** | 开源 | 小巧、可跑 CPU |
 | **Chatterbox** | 开源 | 克隆 + 情感控制 |
 
@@ -220,8 +220,8 @@
 
 - 🟢 [ElevenLabs 文档](https://elevenlabs.io/docs)：业界领先音质、声音克隆与 Agents 平台同属一套 SDK。
 - 🟢 [Cartesia Sonic Quickstart](https://docs.cartesia.ai/build-with-cartesia/tts-models/latest)：Sonic 3.6（44 种语言，带日期快照，原生话末检测），首字节低于 90 ms，面向语音智能体设计。
-- 🟢 [Deepgram Aura-2](https://developers.deepgram.com/docs/tts-models)：低延迟流式 TTS（Aura-2），与 Deepgram STT 衔接顺畅。
-- 🟢 [OpenAI TTS（gpt-4o-mini-tts）](https://developers.openai.com/api/docs/guides/text-to-speech)：OpenAI 栈里最容易接入的 TTS；但 `gpt-4o-mini-tts`、`tts-1` 与 `tts-1-hd` 将于 2027 年 1 月 6 日停用，OpenAI 建议新的语音项目改用 `gpt-realtime-2.1-mini`。
+- 🟢 [Deepgram Flux TTS](https://developers.deepgram.com/docs/flux-tts/overview)：Deepgram 面向语音智能体的流式 TTS（2026 年 8 月 GA），通过 `/v2/speak` 提供 WebSocket 与 REST 接入，按轮次合成、可被打断并保留跨轮上下文；Aura-2 仍可使用。
+- 🟢 [OpenAI TTS（gpt-4o-mini-tts）](https://developers.openai.com/api/docs/guides/text-to-speech)：**请立即迁移**：`gpt-4o-mini-tts`、`tts-1` 与 `tts-1-hd` 将于 2027 年 1 月 6 日停用；OpenAI 列出的替代模型是 Realtime API 上的 `gpt-realtime-2.1-mini`，它不能直接替换 `/v1/audio/speech`。
 - 🟢 [Soniox 文字转语音](https://soniox.com/docs/tts/get-started)：低延迟流式 TTS（WebSocket，另有 REST API），多语种音色；与 Soniox STT 及翻译搭配，构成单供应商实时语音到语音栈。
 - 🟢 [Gradium TTS](https://docs.gradium.ai/guides/text-to-speech)：基于 WebSocket 的流式 TTS，P50 首音频延迟 158 ms，支持五种语言的即时声音克隆。
 - 🟢 [Gandr TTS](https://gandr.ai/docs)：通过 SSE 或 WebSocket 提供流式 TTS，P50 首音频延迟 116 ms（厂商数据），六种多语种音色覆盖 23 种语言，输出带水印；提供 LiveKit Agents 与 Pipecat 集成。
@@ -264,7 +264,7 @@
 ### 语音到语音模型
 
 - 🟡 [OpenAI Realtime API 指南](https://developers.openai.com/api/docs/guides/realtime)：旗舰级 S2S，传输为 WebRTC/WebSocket（`gpt-realtime-2.1`，GA）。
-- 🟡 [Google Gemini Live](https://ai.google.dev/gemini-api/docs/live-api)：实时多模态语音/视频，支持插话与广泛语言，基于 `gemini-3.8-live`。
+- 🟡 [Google Gemini Live](https://ai.google.dev/gemini-api/docs/live-api)：实时多模态语音/视频，支持插话与 70 多种语言，基于 `gemini-live-1`；全双工的 `gemini-live-duplex-1` 处于测试阶段。
 - 🔴 [Moshi（kyutai-labs）](https://github.com/kyutai-labs/moshi)：开源全双工语音–文本基础模型（约 200 ms，Mimi 编解码）。Kyutai 更完整的技术栈现已包含 Unmute（级联 STT+LLM+TTS，支持工具调用）、Kyutai STT/TTS 与 Hibiki（流式翻译）。
 - 🔴 [NVIDIA NemotronLabs VoiceChat 11B](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B)：开放权重的英语全双工语音模型（2026 年 8 月），支持工具调用，轮次切换约 450 ms（厂商数据）；权重采用 OpenMDW 1.1 许可，推理代码位于 NeMo Speech。
 - 🟡 [Speech-to-Speech Models in 2026: Three Architectural Bets（Krzysztof Sopyla）](https://ai.ksopyla.com/posts/voice-to-voice-models-2026-review/)：厂商中立对比全双工（Moshi）、近双工多模态（Qwen-Omni）与级联三种路线，附 FullDuplexBench 数据与取舍。
@@ -498,7 +498,7 @@
 <summary><b>12 项资源</b></summary>
 
 - 🟢 [FCC：AI-Generated Voices in Robocalls Illegal（2024 年 2 月）](https://www.fcc.gov/document/fcc-makes-ai-generated-voices-robocalls-illegal)：TCPA 里程碑裁定，美国语音智能体开发者应读。
-- 🟡 [EU AI Act：Article 50（深度伪造与 AI 交互的透明度）](https://artificialintelligenceact.eu/article/50/)：欧盟披露规则权威条文；相关义务自 2026 年 8 月 2 日起适用（在此之前已上市的生成式系统，其 Article 50(2) 机器可读标识义务可延至 2026 年 12 月 2 日）。
+- 🟡 [EU AI Act：Article 50（深度伪造与 AI 交互的透明度）](https://artificialintelligenceact.eu/article/50/)：欧盟披露规则权威条文；相关义务自 2026 年 8 月 2 日起适用（唯一的宽限期仅针对已上市生成式系统的 Article 50(2) 机器可读标识义务，已于 2026 年 12 月 2 日结束）。
 - 🟡 [European Commission：Guidelines on Article 50 Transparency Obligations](https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems)：官方非约束性指南（2026 年 7 月 20 日），说明何时须告知用户正在与 AI 对话、如何标识合成音频以及如何标注深度伪造。
 - 🟡 [European Commission：Code of Practice on AI-Generated Content](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content)：官方实施指引：水印与标注；最终版《行为准则》已于 2026 年 6 月 10 日发布。
 - 🟡 [Digital Omnibus on AI：Regulation (EU) 2026/1744（EUR-Lex）](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)：自 2026 年 7 月 27 日起生效；将 AI 法高风险义务推迟至 2027 与 2028 年，但 Article 50 披露规则仍按 2026 年 8 月 2 日的时间表执行。
