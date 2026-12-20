@@ -114,7 +114,7 @@ The frameworks below all let you wire STT, an LLM, and TTS together. **For open-
 | **OpenAI Realtime / GPT-Live / Gemini Live** | Realtime API | Speech-to-speech |
 
 <details>
-<summary><b>25 resources</b></summary>
+<summary><b>26 resources</b></summary>
 
 ### Open-source frameworks
 
@@ -141,6 +141,7 @@ The frameworks below all let you wire STT, an LLM, and TTS together. **For open-
 - 🟡 [Eleven Realtime (ElevenLabs)](https://elevenlabs.io/docs/eleven-agents/guides/openai-realtime-compatibility): OpenAI-Realtime-compatible API (October 2026) with `eleven_realtime_v1_mini` and `eleven_realtime_v1_max`, a cascade of distinct models behind one WebSocket; a WebSocket OpenAI client can switch by changing the endpoint and key (no WebRTC, and the app captures and plays 24 kHz PCM16 audio itself).
 - 🟡 [Meta Muse Realtime Voice](https://dev.meta.ai/docs/muse-realtime-voice): Speech-to-speech model on the Meta Model API (December 2026, `muse-realtime-voice-1.0`, $0.02 per minute of session time) that hands lookups and tool calls to your own agent or a Muse model while it keeps talking; 11 languages, WebSocket only, and turn-based rather than full duplex; also available in LiveKit Agents and Pipecat.
 - 🟡 [Qwen-Audio-3.1-Live](https://docs.qwencloud.com/models/qwen-audio-3-1-live): Alibaba's full-duplex speech-to-speech service (November 2026, API only) that keeps talking while a configurable backend model or your own agent runs tasks and tool calls, then speaks the results; billed per second of session time.
+- 🟡 [Phonic-1.1](https://docs.phonic.ai/): Speech-to-speech model for agentic phone calls (November 2026, `phonic-1.1`) that can call tools while the caller is still talking, with 50+ languages and mid-call language switching, $0.07 per minute; ranked at or near the top of the Artificial Analysis Speech to Speech Index in December 2026, with a LiveKit Agents plugin.
 - 🟡 [xAI Grok Voice 3.0](https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech): Speech-to-speech model (`grok-voice-3.0`, October 2026) over WebSocket or SIP with server VAD or manual turns, uninterruptible forced messages, and 8 kHz G.711; `grok-voice-2.0` is deprecated.
 - 🟡 [PolyAI Dialog-RSN-1](https://docs.poly.ai/dialog-rsn-1/quickstart): Audio-native reasoning model for calls behind an OpenAI-Realtime-compatible WebSocket; it returns speech, or text only so you keep your own TTS voice.
 ### Vendor-neutral comparisons
@@ -221,7 +222,7 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 | **Chatterbox** | Open source | Cloning + emotion control |
 
 <details>
-<summary><b>26 resources</b></summary>
+<summary><b>29 resources</b></summary>
 
 ### Commercial APIs
 
@@ -234,11 +235,14 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 - 🟢 [Fish Audio S3 Pro](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro): Fish Audio's recommended TTS for voice agents (December 2026), API only with closed weights, tuned to read names, numbers, codes, and addresses correctly; 68 languages, with text normalization in the 11 top-tier ones.
 - 🟢 [AssemblyAI-TTS-1.1](https://www.assemblyai.com/blog/introducing-assemblyai-tts-1-1): Streaming TTS for voice agents (December 2026) in 25 languages, with an inaudible watermark on every clip and $15 per 1M characters; pairs with AssemblyAI STT on one API key.
 - 🟢 [Higgs TTS 3.1 (Boson AI)](https://www.boson.ai/blog/higgs-tts-3-1): Hosted streaming TTS for voice agents (December 2026) in 197 languages (110 benchmarked by Boson) with token timestamps and voice cloning, on an OpenAI-compatible API; ranked first for naturalness on Cekura's TTS benchmark. Only the older Higgs TTS 3 has weights (non-commercial).
+- 🟡 [Phonon (Gradium)](https://huggingface.co/collections/gradium/phonon): Open-weight on-device TTS of about 40M parameters per language, now in 15 languages (December 2026), running on CPU in a phone, laptop, or browser tab, with voice cloning; weights are CC BY-NC 4.0 (non-commercial), and the Rust inference engine ptts is open source.
 - 🟢 [Gandr TTS](https://gandr.ai/docs): Streaming TTS over SSE or WebSocket with 116 ms p50 time to first audio (vendor figure), six multilingual voices across 23 languages, and watermarked output; ships LiveKit Agents and Pipecat integrations.
 - 🟢 [Speechify Text-to-Speech API (Simba 3.5)](https://docs.speechify.ai/build/guides/get-started/quickstart): Streaming TTS over HTTP; `simba-3.5` covers 48 languages under one model ID, Simba 3.2 and 3.0 add SSML and emotion control, and Simba 3.2 had a 106 ms median time to first audio on Coval's independent benchmark (September 2026).
 - 🟢 [Mistral Voxtral TTS 3](https://docs.mistral.ai/studio/audio/text-to-speech/overview): Voxtral Mini TTS 3 (October 2026) with voice cloning across 35+ languages at $13 per 1M characters; Mistral's voice agent SDK, built on LiveKit, pairs it with Voxtral realtime STT.
 - 🟢 [Mira TTS (Voice Infra by miraiminds)](https://docs.miraiminds.co/v2/tts-quickstart): TTS for Hindi, English, Hinglish, and seven more Indian languages on the OpenAI speech API, plus a streaming WebSocket with 8 kHz μ-law and A-law output for phone lines and a Pipecat plugin (`pipecat-mirai`).
 - 🟢 [Artificial Analysis: TTS leaderboard](https://artificialanalysis.ai/text-to-speech/models): ELO, price, and speed comparison covering Cartesia, ElevenLabs, Google, Inworld, Rime, Hume, and open-weights models.
+- 🟢 [Voice Arena TTS Leaderboard](https://voicearena.com/tts-leaderboard): Blind human-vote Elo for TTS models per language, with measured time to first audio and a real-time-only filter, so naturalness and speed can be read together.
+- 🟢 [Cekura TTS Benchmark](https://benchmarks.cekura.ai/text-to-speech): Tests 39 TTS models the way voice agents use them (104 agent sentences, text streamed word by word, a stop mid-sentence) for latency, stopping, reading accuracy, and estimated naturalness, with audio for every model; note the commercial author, a voice-agent testing vendor.
 - 🟡 [Best Text-to-Speech Providers in 2026 (Coval)](https://www.coval.ai/blog/best-text-to-speech-providers-in-2026-how-to-choose-%28and-why-vendor-benchmarks-lie%29/): Independent head-to-head of 14 TTS providers on latency, naturalness, and cost; note the commercial author.
 ### Open source
 
@@ -263,7 +267,7 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 A voice agent's perceived intelligence is bounded by **how fast the LLM streams its first token**. Sub-300 ms TTFT changes the conversation feel entirely.
 
 <details>
-<summary><b>15 resources</b></summary>
+<summary><b>16 resources</b></summary>
 
 ### Low-latency inference
 
@@ -279,6 +283,7 @@ A voice agent's perceived intelligence is bounded by **how fast the LLM streams 
 - 🔴 [NVIDIA NemotronLabs VoiceChat 11B](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B): Open-weight English full-duplex speech model (August 2026) with tool calling and about 450 ms turn-taking (vendor figure); weights under the OpenMDW 1.1 license, inference code in NeMo Speech.
 - 🟡 [Speech-to-Speech Models in 2026: Three Architectural Bets (Krzysztof Sopyla)](https://ai.ksopyla.com/posts/voice-to-voice-models-2026-review/): Vendor-neutral comparison of full-duplex (Moshi), near-duplex multimodal (Qwen-Omni), and cascade approaches, with FullDuplexBench numbers and tradeoffs.
 - 🟢 [Artificial Analysis: Speech-to-Speech](https://artificialanalysis.ai/speech-to-speech): Independent leaderboard whose Speech to Speech Index weights four parts equally: reasoning (Big Bench Audio), agentic tool use on customer-service calls (τ-Voice 2.0), blind-arena preference, and arena task success; conversational dynamics (Full-Duplex-Bench), latency, and price are shown alongside.
+- 🟢 [Artificial Analysis: Speech Agent Arena](https://artificialanalysis.ai/speech-to-speech/arena): People complete the same task (such as ordering takeout) in live calls with two hidden speech-to-speech models or cascaded systems and pick one; reports preference Elo and, for tool-calling tasks, the share of calls that end in the correct tool call.
 ### Voice-specific prompting and tools
 
 - 🟢 [OpenAI Voice Agents Guide](https://developers.openai.com/api/docs/guides/voice-agents): Compares GPT-Live (full duplex), Realtime sessions, and chained pipelines, with prompt and tool best practices.
@@ -294,7 +299,7 @@ A voice agent's perceived intelligence is bounded by **how fast the LLM streams 
 Pure VAD is no longer enough: modern agents combine **acoustic VAD with a small semantic model** that predicts end-of-utterance from words and prosody.
 
 <details>
-<summary><b>16 resources</b></summary>
+<summary><b>17 resources</b></summary>
 
 - 🟡 [TEN VAD](https://github.com/ten-framework/ten-vad): Low-latency frame-level voice activity detection model for real-time voice agents; backed by Agora, check the license terms.
 - 🟡 [TEN Turn Detection](https://github.com/ten-framework/ten-turn-detection): Model that predicts when a speaker has finished their turn, for natural back-and-forth with voice agents; backed by Agora, check the license terms.
@@ -303,6 +308,7 @@ Pure VAD is no longer enough: modern agents combine **acoustic VAD with a small 
 - 🟡 [Deepgram Flux](https://deepgram.com/learn/fluxing-conversational-state-and-speech-to-text): All-in-one conversational STT with built-in end-of-turn detection (English median EOT <300 ms); Flux v1.5 (December 2026, opt in with `flux-general-en-v1.5` or `flux-general-multi-v1.5`) uses earlier turns as context and takes Flux Multilingual from 10 to 55 languages; integrated with Deepgram's Voice Agent API; collapses STT and turn detection into a single model.
 - 🟡 [Pipecat Smart Turn v3.2](https://www.daily.co/blog/smart-turn-v3-2-handling-noisy-environments-and-short-responses/): Open BSD-2 audio-native turn detection covering 23 languages; the 8 MB int8 CPU build runs in about 10 ms on fast CPUs, with better handling of background noise and short replies.
 - 🟡 [pipecat-ai/smart-turn](https://github.com/pipecat-ai/smart-turn): Repo with model code, training scripts, and integration examples (~8M params, Whisper-Tiny base).
+- 🟡 [SAVA (Inworld)](https://github.com/inworld-ai/sava): Open-weight (Apache-2.0) model that does voice activity and end-of-turn detection together, returning both probabilities every 40 ms from 16 kHz audio; 25.5M parameters, runs on one CPU thread; the repo benchmarks it against Silero VAD and Smart Turn v3.2 (vendor-run, results mixed by dataset).
 - 🟡 [Krisp Turn-Taking v2 (VIVA SDK)](https://krisp.ai/blog/krisp-turn-taking-v2-voice-ai-viva-sdk/): Commercial audio-only turn-taking model with interruption prediction that separates barge-ins from backchannels; works with any STT/LLM/TTS stack.
 - 🟢 [The Complete Guide to AI Turn-Taking (Tavus)](https://www.tavus.io/blog/ai-turn-taking): Reader-friendly overview of why pure VAD fails in real conversations.
 - 🟡 [Tackling Turn Detection in Voice AI (Notch)](https://www.notch.cx/post/turn-detection-in-voice-ai): Engineer-first walkthrough combining VAD probability, volume, and TTS markers.

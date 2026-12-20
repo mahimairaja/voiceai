@@ -114,7 +114,7 @@
 | **OpenAI Realtime / GPT-Live / Gemini Live** | 实时 API | 语音到语音 |
 
 <details>
-<summary><b>25 项资源</b></summary>
+<summary><b>26 项资源</b></summary>
 
 ### 开源框架
 
@@ -141,6 +141,7 @@
 - 🟡 [Eleven Realtime（ElevenLabs）](https://elevenlabs.io/docs/eleven-agents/guides/openai-realtime-compatibility)：兼容 OpenAI Realtime 协议的 API（2026 年 10 月），提供 `eleven_realtime_v1_mini` 与 `eleven_realtime_v1_max`，在同一个 WebSocket 后面串联多个独立模型；使用 WebSocket 的 OpenAI 客户端只需更换端点与密钥即可切换（不支持 WebRTC，应用需自行采集与播放 24 kHz PCM16 音频）。
 - 🟡 [Meta Muse Realtime Voice](https://dev.meta.ai/docs/muse-realtime-voice)：Meta Model API 上的语音到语音模型（2026 年 12 月，`muse-realtime-voice-1.0`，按会话时长每分钟 $0.02），在继续对话的同时把查询与工具调用交给你自己的智能体或 Muse 模型；支持 11 种语言，仅限 WebSocket，采用轮流对话而非全双工；也可在 LiveKit Agents 与 Pipecat 中使用。
 - 🟡 [Qwen-Audio-3.1-Live](https://docs.qwencloud.com/models/qwen-audio-3-1-live)：阿里巴巴的全双工语音到语音服务（2026 年 11 月，仅提供 API），在可配置的后台模型或你自己的智能体执行任务与工具调用时继续对话，并播报结果；按会话秒数计费。
+- 🟡 [Phonic-1.1](https://docs.phonic.ai/)：面向智能体电话的语音到语音模型（2026 年 11 月，`phonic-1.1`），可在来电者仍在说话时调用工具，支持 50 多种语言及通话中切换语言，每分钟 $0.07；2026 年 12 月在 Artificial Analysis Speech to Speech Index 中位居或接近榜首，并提供 LiveKit Agents 插件。
 - 🟡 [xAI Grok Voice 3.0](https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech)：语音到语音模型（`grok-voice-3.0`，2026 年 10 月），支持 WebSocket 或 SIP、服务端 VAD 或手动轮次、不可打断的强制消息以及 8 kHz G.711；`grok-voice-2.0` 已弃用。
 - 🟡 [PolyAI Dialog-RSN-1](https://docs.poly.ai/dialog-rsn-1/quickstart)：直接基于通话音频推理的对话模型，提供兼容 OpenAI Realtime 协议的 WebSocket；可返回语音，也可只返回文本，以便沿用你自己的 TTS 音色。
 ### 厂商中立对比
@@ -221,7 +222,7 @@
 | **Chatterbox** | 开源 | 克隆 + 情感控制 |
 
 <details>
-<summary><b>26 项资源</b></summary>
+<summary><b>29 项资源</b></summary>
 
 ### 商业 API
 
@@ -234,11 +235,14 @@
 - 🟢 [Fish Audio S3 Pro](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro)：Fish Audio 推荐的语音智能体 TTS（2026 年 12 月），仅提供 API、权重不公开，针对姓名、数字、代码与地址的正确朗读做了优化；支持 68 种语言，其中 11 种顶级语言支持文本规范化。
 - 🟢 [AssemblyAI-TTS-1.1](https://www.assemblyai.com/blog/introducing-assemblyai-tts-1-1)：面向语音智能体的流式 TTS（2026 年 12 月），支持 25 种语言，每段音频都带不可听水印，每 100 万字符 $15；可与 AssemblyAI STT 共用一个 API 密钥。
 - 🟢 [Higgs TTS 3.1（Boson AI）](https://www.boson.ai/blog/higgs-tts-3-1)：面向语音智能体的托管流式 TTS（2026 年 12 月），支持 197 种语言（Boson 评测了其中 110 种），提供 token 级时间戳与声音克隆，兼容 OpenAI API；在 Cekura 的 TTS 基准中自然度排名第一。只有较早的 Higgs TTS 3 提供权重（非商用）。
+- 🟡 [Phonon（Gradium）](https://huggingface.co/collections/gradium/phonon)：开放权重的端侧 TTS，每种语言一个约 40M 参数的模型，现已支持 15 种语言（2026 年 12 月），可在手机、笔记本或浏览器标签页中用 CPU 运行，支持声音克隆；权重采用 CC BY-NC 4.0（非商用），Rust 推理引擎 ptts 开源。
 - 🟢 [Gandr TTS](https://gandr.ai/docs)：通过 SSE 或 WebSocket 提供流式 TTS，P50 首音频延迟 116 ms（厂商数据），六种多语种音色覆盖 23 种语言，输出带水印；提供 LiveKit Agents 与 Pipecat 集成。
 - 🟢 [Speechify Text-to-Speech API（Simba 3.5）](https://docs.speechify.ai/build/guides/get-started/quickstart)：基于 HTTP 的流式 TTS；`simba-3.5` 以一个模型 ID 覆盖 48 种语言，Simba 3.2 与 3.0 支持 SSML 与情感控制，Simba 3.2 在 Coval 独立基准中首音频中位延迟为 106 ms（2026 年 9 月）。
 - 🟢 [Mistral Voxtral TTS 3](https://docs.mistral.ai/studio/audio/text-to-speech/overview)：Voxtral Mini TTS 3（2026 年 10 月）支持声音克隆，覆盖 35+ 种语言，价格为每 100 万字符 $13；Mistral 基于 LiveKit 的语音智能体 SDK 将其与 Voxtral 实时 STT 组合使用。
 - 🟢 [Mira TTS（Voice Infra by miraiminds）](https://docs.miraiminds.co/v2/tts-quickstart)：支持印地语、英语、Hinglish 及另外七种印度语言的 TTS，兼容 OpenAI 语音 API，另有流式 WebSocket，可输出适用于电话线路的 8 kHz μ-law 与 A-law 音频，并提供 Pipecat 插件（`pipecat-mirai`）。
 - 🟢 [Artificial Analysis：TTS 榜单](https://artificialanalysis.ai/text-to-speech/models)：ELO、价格与速度对比，含 Cartesia、ElevenLabs、Google、Inworld、Rime、Hume 与开放权重模型。
+- 🟢 [Voice Arena TTS Leaderboard](https://voicearena.com/tts-leaderboard)：按语言给出基于盲测人工投票的 TTS 模型 Elo，并附实测首音频时间与仅限实时模型的筛选，可同时比较自然度与速度。
+- 🟢 [Cekura TTS Benchmark](https://benchmarks.cekura.ai/text-to-speech)：按语音智能体的实际用法测试 39 个 TTS 模型（104 句智能体话术、逐词流式输入文本、句中打断），衡量延迟、停止、朗读准确率与估算的自然度，并提供每个模型的音频；注意作者为商业方，是一家语音智能体测试厂商。
 - 🟡 [Best Text-to-Speech Providers in 2026（Coval）](https://www.coval.ai/blog/best-text-to-speech-providers-in-2026-how-to-choose-%28and-why-vendor-benchmarks-lie%29/)：对 14 家 TTS 供应商在延迟、自然度与成本上的独立横评；注意作者为商业方。
 ### 开源
 
@@ -263,7 +267,7 @@
 用户感知的「是否聪明」很大程度上取决于 **LLM 能多快开始输出第一个 token**。首 token 时延（TTFT）低于约 300 ms 会显著改变对话体感。
 
 <details>
-<summary><b>15 项资源</b></summary>
+<summary><b>16 项资源</b></summary>
 
 ### 低延迟推理
 
@@ -279,6 +283,7 @@
 - 🔴 [NVIDIA NemotronLabs VoiceChat 11B](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B)：开放权重的英语全双工语音模型（2026 年 8 月），支持工具调用，轮次切换约 450 ms（厂商数据）；权重采用 OpenMDW 1.1 许可，推理代码位于 NeMo Speech。
 - 🟡 [Speech-to-Speech Models in 2026: Three Architectural Bets（Krzysztof Sopyla）](https://ai.ksopyla.com/posts/voice-to-voice-models-2026-review/)：厂商中立对比全双工（Moshi）、近双工多模态（Qwen-Omni）与级联三种路线，附 FullDuplexBench 数据与取舍。
 - 🟢 [Artificial Analysis：Speech-to-Speech](https://artificialanalysis.ai/speech-to-speech)：独立榜单，其 Speech to Speech Index 对四部分等权计分：推理（Big Bench Audio）、客服通话中的智能体工具调用（τ-Voice 2.0）、盲测对战偏好以及对战任务成功率；对话动态（Full-Duplex-Bench）、延迟与价格另行列出。
+- 🟢 [Artificial Analysis：Speech Agent Arena](https://artificialanalysis.ai/speech-to-speech/arena)：真人分别与两个匿名的语音到语音模型或级联系统通话，完成同一任务（如点外卖）后选出更好的一方；给出偏好 Elo，并对需要调用工具的任务给出以正确工具调用结束的通话比例。
 ### 面向语音智能体的提示与工具
 
 - 🟢 [OpenAI Voice Agents 指南](https://developers.openai.com/api/docs/guides/voice-agents)：对比 GPT-Live（全双工）、Realtime 会话与链式流水线，含提示与工具最佳实践。
@@ -294,7 +299,7 @@
 **仅靠传统 VAD 已不够**：现代方案往往把**声学 VAD**与预测话末的**小型语义模型**（结合用词与韵律）结合起来。
 
 <details>
-<summary><b>16 项资源</b></summary>
+<summary><b>17 项资源</b></summary>
 
 - 🟡 [TEN VAD](https://github.com/ten-framework/ten-vad)：面向实时语音智能体的低延迟逐帧语音活动检测模型；由声网支持，请查看许可条款。
 - 🟡 [TEN Turn Detection](https://github.com/ten-framework/ten-turn-detection)：预测说话人何时说完一轮的模型，让与语音智能体的对话更自然；由声网支持，请查看许可条款。
@@ -303,6 +308,7 @@
 - 🟡 [Deepgram Flux](https://deepgram.com/learn/fluxing-conversational-state-and-speech-to-text)：内置话末检测的一体化对话式 STT（英文话末检测中位数 <300 ms）；Flux v1.5（2026 年 12 月，通过 `flux-general-en-v1.5` 或 `flux-general-multi-v1.5` 选用）以先前话轮作为上下文，并把 Flux Multilingual 从 10 种语言扩展到 55 种；与 Deepgram 的 Voice Agent API 集成；把 STT 与话轮检测合并到单个模型中。
 - 🟡 [Pipecat Smart Turn v3.2](https://www.daily.co/blog/smart-turn-v3-2-handling-noisy-environments-and-short-responses/)：开源（BSD-2）音频原生话轮检测，覆盖 23 种语言；8 MB 的 int8 CPU 版在高速 CPU 上约 10 ms，对背景噪声与简短回答的处理更好。
 - 🟡 [pipecat-ai/smart-turn](https://github.com/pipecat-ai/smart-turn)：模型代码、训练脚本与集成示例（约 8M 参数，Whisper-Tiny 基座）。
+- 🟡 [SAVA（Inworld）](https://github.com/inworld-ai/sava)：开放权重（Apache-2.0）模型，同时完成语音活动检测与话末检测，基于 16 kHz 音频每 40 ms 输出两种概率；25.5M 参数，单个 CPU 线程即可运行；仓库将其与 Silero VAD 和 Smart Turn v3.2 对比（由厂商测试，结果因数据集而异）。
 - 🟡 [Krisp Turn-Taking v2（VIVA SDK）](https://krisp.ai/blog/krisp-turn-taking-v2-voice-ai-viva-sdk/)：商业纯音频话轮模型，带打断预测，可区分插话与附和；可与任意 STT/LLM/TTS 栈搭配使用。
 - 🟢 [The Complete Guide to AI Turn-Taking（Tavus）](https://www.tavus.io/blog/ai-turn-taking)：易读总览：纯 VAD 为何在真实对话里失效。
 - 🟡 [Tackling Turn Detection in Voice AI（Notch）](https://www.notch.cx/post/turn-detection-in-voice-ai)：面向工程师的分步导读：VAD 概率、音量与 TTS 标记的组合。
