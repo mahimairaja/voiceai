@@ -267,7 +267,7 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 A voice agent's perceived intelligence is bounded by **how fast the LLM streams its first token**. Sub-300 ms TTFT changes the conversation feel entirely.
 
 <details>
-<summary><b>16 resources</b></summary>
+<summary><b>17 resources</b></summary>
 
 ### Low-latency inference
 
@@ -291,6 +291,7 @@ A voice agent's perceived intelligence is bounded by **how fast the LLM streams 
 - 🟢 [Voice AI Prompt Engineering Guide (VoiceInfra)](https://voiceinfra.ai/blog/voice-ai-prompt-engineering-complete-guide): Explains why voice prompts must be 60–70% shorter than chat prompts, with templates.
 - 🟡 [Tool Definition and Use for Voice Agents (LiveKit Docs)](https://docs.livekit.io/agents/logic/tools/definition/): Defining `@function_tool` tools and raw-schema tools inside a voice agent.
 - 🟡 [LLM Benchmarks for Voice Agents (Pipecat)](https://www.pipecat.ai/benchmarks): 46 model configurations from 7 providers run through scripted 30-turn conversations, scoring tool use, instruction following, and grounding inside a voice latency budget; note the commercial author.
+- 🟢 [Voice Agent Prompts](https://github.com/amitbhakt/voice-agent-prompts): Open-source library of 237 voice AI agent prompt blueprints across 20 industries and 7 languages, with structured exports for Dograh, Vapi, Retell AI, LiveKit Agents, Pipecat, and plain text (companion gallery at voiceaiprompts.pages.dev).
 
 </details>
 
