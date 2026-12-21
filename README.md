@@ -466,7 +466,7 @@ These are the **landmark papers behind the models you'll actually use**. Read th
 You can't ship what you can't measure. **Voice-agent evaluation is fundamentally probabilistic**: a single transcript can pass and fail across runs, so simulation and statistics matter more than fixed test cases.
 
 <details>
-<summary><b>14 resources</b></summary>
+<summary><b>15 resources</b></summary>
 
 - 🟢 [Coval: Voice AI Testing Platform](https://www.coval.ai/): Defines the core voice-agent metrics: TTFB, WER, resolution rate, simulated accents, and interruptions.
 - 🟢 [Coval: How to Evaluate Voice Agents (Practical Guide)](https://www.coval.ai/blog/how-to-evaluate-voice-agents-a-practical-guide-to-testing-and-quality-assurance): One of the most cited 2025 guides on probabilistic vs deterministic evaluation.
@@ -478,6 +478,7 @@ You can't ship what you can't measure. **Voice-agent evaluation is fundamentally
 - 🟢 [Twilio: How Do You Know if Your Voice AI Agents Are Working?](https://www.twilio.com/en-us/blog/developers/evaluating-voice-ai-agents): 2025 guide arguing for business-outcome metrics over raw WER/latency; note the commercial author.
 - 🟡 [Future AGI](https://github.com/future-agi/future-agi): Open-source platform to simulate, evaluate, trace, guardrail, and optimize voice and AI agent apps in one feedback loop, with persona-driven simulation (through its Simulate SDK) and 50+ eval metrics.
 - 🟡 [Roark](https://roark.ai/): Voice-AI QA and observability (YC W25) that turns failed production calls into replayable regression tests.
+- 🟡 [hotato](https://github.com/attenlabs/hotato): Open-source (MIT) offline tester for two-channel call recordings that finds talk-overs and missed interruptions, suggests the Vapi, Retell, LiveKit or Pipecat setting to change, and pins each one as a CI test; note the commercial author.
 - 🟡 [Cekura for Agents (MCP server)](https://www.cekura.ai/blogs/cekura-for-agents): MCP server that lets coding agents (Claude Code, Cursor, Codex) trigger and schedule voice-agent test runs.
 - 🟡 [EVA (ServiceNow)](https://github.com/ServiceNow/eva): Open-source bot-to-bot framework that scores cascaded and speech-to-speech voice agents on accuracy and experience across 213 enterprise scenarios; none of the 12 systems tested clears 0.5 on both; note the commercial author.
 - 🟡 [LiveKit Agent Simulations](https://docs.livekit.io/testing/simulations/): Runs an agent against LLM-driven simulated users that follow a scenario, in text mode on every commit or audio mode before release, and returns a pass or fail verdict with the transcript; in beta on LiveKit Cloud, note the commercial author.
