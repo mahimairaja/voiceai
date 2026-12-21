@@ -267,7 +267,7 @@
 用户感知的「是否聪明」很大程度上取决于 **LLM 能多快开始输出第一个 token**。首 token 时延（TTFT）低于约 300 ms 会显著改变对话体感。
 
 <details>
-<summary><b>16 项资源</b></summary>
+<summary><b>17 项资源</b></summary>
 
 ### 低延迟推理
 
@@ -291,6 +291,7 @@
 - 🟢 [Voice AI Prompt Engineering Guide（VoiceInfra）](https://voiceinfra.ai/blog/voice-ai-prompt-engineering-complete-guide)：解释为何面向语音智能体的提示通常要比聊天场景短约 60–70%，附模板。
 - 🟡 [Tool Definition and Use for Voice Agents（LiveKit 文档）](https://docs.livekit.io/agents/logic/tools/definition/)：在语音智能体中定义 `@function_tool` 工具与原始 schema 工具。
 - 🟡 [LLM Benchmarks for Voice Agents（Pipecat）](https://www.pipecat.ai/benchmarks)：来自 7 家提供商的 46 种模型配置跑脚本化 30 轮对话，在语音延迟预算内评估工具调用、指令遵循与事实依据；注意作者为商业机构。
+- 🟢 [Voice Agent Prompts](https://github.com/amitbhakt/voice-agent-prompts)：开源语音智能体提示词蓝图库，收录 237 个覆盖 20 个行业与 7 种语言的提示词模板，支持导出至 Dograh、Vapi、Retell AI、LiveKit Agents、Pipecat 及纯文本（配套网页浏览站为 voiceaiprompts.pages.dev）。
 
 </details>
 
