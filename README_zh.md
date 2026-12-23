@@ -114,7 +114,7 @@
 | **OpenAI Realtime / GPT-Live / Gemini Live** | 实时 API | 语音到语音 |
 
 <details>
-<summary><b>26 项资源</b></summary>
+<summary><b>27 项资源</b>b></summary>summary></b></summary>
 
 ### 开源框架
 
@@ -150,6 +150,7 @@
 - 🟢 [12 Voice Agent Platforms Compared（Softcery）](https://softcery.com/lab/choosing-the-right-voice-agent-platform-in-2026)：覆盖面广的 2026 年市场地图与场景建议；注意作者为商业机构（开发服务商）。
 - 🟡 [Best Voice Agent Stack（Hamming AI）](https://hamming.ai/resources/best-voice-agent-stack)：自研 vs 采购框架，含具体成本、延迟与上线周期数字。
 - 🟡 [Cozzo Voice AI Benchmarks](https://cozzo.io/benchmarks)：对八个语音智能体平台拨打脚本化测试电话并注明日期的实测结果，另附免费成本计算器；含广告，注意作者为商业方。
+- 🟢 [AI Voice Agent Cost Calculator (AleyaAI)](https://www.aleyaai.com/tools/ai-voice-agent-cost-calculator)：免费估算 Vapi、Retell AI、ElevenLabs 或自建方案的每分钟、每通电话和每月成本，各计费项（STT、LLM、TTS、电话线路）均按附链接的厂商定价页计价并注明核对日期；注意作者为商业方（开发公司）。
 
 </details>
 
