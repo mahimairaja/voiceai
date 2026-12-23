@@ -43,7 +43,9 @@
 
 你正在读的 README 收录了本领域最好的免费资源，本书则是穿越这些资源的一条精选路径，融入了我在为技工、律师与移民顾问交付语音智能体过程中沉淀的模式。
 
-> _披露：本仓库由我维护，《Voice Agents Handbook》也由我撰写。免费样章（前言 + 第 1 章）见 [handbook.mahimai.ca](https://handbook.mahimai.ca)。_
+如果你在为客户运行语音智能体，我还在开发 **[ShipVoice Pro](https://shipvoice.dev/)**：基于 LiveKit Agents 的白标套件，让代理机构用每个客户自己的账号为其运行语音智能体，支持呼入电话、外呼活动、客户登录与按客户计费（一次性 $899；核心代码闭源）。
+
+> _披露：本仓库由我维护，《Voice Agents Handbook》由我撰写，ShipVoice Pro 也由我开发。免费样章（前言 + 第 1 章）见 [handbook.mahimai.ca](https://handbook.mahimai.ca)。_
 
 ---
 

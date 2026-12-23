@@ -43,7 +43,9 @@ If you want this material in a tighter, opinionated, production-grade form, I wr
 
 The README you're reading collects the field's best free resources. The book is the curated path through them, with the patterns I've used shipping voice agents for trade people, lawyers, and immigration consultants.
 
-> _Disclosure: I maintain this repo and authored the handbook. Free sample (Introduction + Chapter 1) at [handbook.mahimai.ca](https://handbook.mahimai.ca)._
+If you run voice agents for clients, I also build **[ShipVoice Pro](https://shipvoice.dev/)**, a white-label kit on LiveKit Agents that lets an agency run voice agents for each client on its own accounts, with inbound calls, outbound campaigns, client logins and per-client billing (one-time $899; core is closed source).
+
+> _Disclosure: I maintain this repo, authored the handbook, and build ShipVoice Pro. Free sample (Introduction + Chapter 1) at [handbook.mahimai.ca](https://handbook.mahimai.ca)._
 
 ---
 
