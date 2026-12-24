@@ -114,7 +114,7 @@
 | **OpenAI Realtime / GPT-Live / Gemini Live** | 实时 API | 语音到语音 |
 
 <details>
-<summary><b>27 项资源</b>b></summary>summary></b></summary>
+<summary><b>27 项资源</b></summary>
 
 ### 开源框架
 
