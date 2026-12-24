@@ -114,7 +114,7 @@ The frameworks below all let you wire STT, an LLM, and TTS together. **For open-
 | **OpenAI Realtime / GPT-Live / Gemini Live** | Realtime API | Speech-to-speech |
 
 <details>
-<summary><b>26 resources</b></summary>
+<summary><b>27 resources</b></summary>
 
 ### Open-source frameworks
 
@@ -150,6 +150,7 @@ The frameworks below all let you wire STT, an LLM, and TTS together. **For open-
 - 🟢 [12 Voice Agent Platforms Compared (Softcery)](https://softcery.com/lab/choosing-the-right-voice-agent-platform-in-2026): Broad 2026 market map with use-case recommendations; note the commercial author (a development agency).
 - 🟡 [Best Voice Agent Stack (Hamming AI)](https://hamming.ai/resources/best-voice-agent-stack): Buy-vs-build framework with concrete cost, latency, and time-to-launch numbers.
 - 🟡 [Cozzo Voice AI Benchmarks](https://cozzo.io/benchmarks): Dated results from scripted test phone calls to eight voice agent platforms, plus a free cost calculator; ad-supported, note the commercial author.
+- 🟢 [AI Voice Agent Cost Calculator (AleyaAI)](https://www.aleyaai.com/tools/ai-voice-agent-cost-calculator): Free per-minute, per-call and monthly cost estimate for Vapi, Retell AI, ElevenLabs or a custom stack, with each meter (STT, LLM, TTS, telephony) priced from linked vendor pages and a check date; note the commercial author (a development agency).
 
 </details>
 
