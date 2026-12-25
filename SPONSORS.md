@@ -1,6 +1,6 @@
 # Sponsoring Voice AI
 
-This list is free and stays free. Sponsors help keep it maintained, and in return their logo or name appears in the README.
+This list is free and stays free. Sponsors help keep it maintained. In return, the top three get their logo in the README and everyone else is named in this file.
 
 ## How to sponsor
 
