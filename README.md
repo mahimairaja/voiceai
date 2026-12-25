@@ -19,6 +19,20 @@
 
 </div>
 
+<div align="center">
+
+<sub>From the maintainer of this list</sub>
+
+<a href="https://github.com/shipvoicekit/shipvoice"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/shipvoice-lockup-dark.svg"><img src="docs/assets/shipvoice-lockup-light.svg" alt="ShipVoice" height="40"></picture></a>
+
+**The open source toolkit for LiveKit voice agents.** `pip install shipvoice` [![shipvoice on PyPI](https://img.shields.io/pypi/v/shipvoice?style=flat-square&label=shipvoice&color=79c0ff)](https://pypi.org/project/shipvoice/)
+
+<sub>Sponsors</sub>
+
+Your logo here. [Sponsor this list](https://github.com/sponsors/mahimairaja) from $5 a month; the top monthly sponsor gets this spot. Sponsors never change what goes in the list. [How it works](SPONSORS.md)
+
+</div>
+
 Voice AI has moved from research demos into shipping product in under three years. **The modern stack is converging around a clear pattern**: a real-time transport layer (WebRTC or telephony), a streaming pipeline of speech-to-text → LLM → text-to-speech, and a turn-taking model that decides when the agent should speak. This list is structured to mirror that learning order: start with the foundations, pick a framework, then drill into individual components and production concerns.
 
 Learning resources are tagged **🟢 Beginner**, **🟡 Intermediate**, or **🔴 Advanced** (blogs, podcasts, communities, and conferences in sections 17-20 are intentionally left untagged). Prefer free official docs and vendor-neutral guides; flag where authors have commercial interests.
