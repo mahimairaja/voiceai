@@ -27,9 +27,13 @@
 
 **The open source toolkit for LiveKit voice agents.** `pip install shipvoice` [![shipvoice on PyPI](https://img.shields.io/pypi/v/shipvoice?style=flat-square&label=shipvoice&color=79c0ff)](https://pypi.org/project/shipvoice/)
 
-<sub>Sponsors</sub>
+<sub>Sponsors · 0 of 3 logo spots taken</sub>
 
-Your logo here. [Sponsor this list](https://github.com/sponsors/mahimairaja) from $5 a month; the top monthly sponsor gets this spot. Sponsors never change what goes in the list. [How it works](SPONSORS.md)
+**Your logo, in front of developers building voice agents.**
+
+<a href="https://github.com/sponsors/mahimairaja"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsor-board-dark.svg"><img src="docs/assets/sponsor-board-light.svg" alt="Sponsor spots: one headline, two featured, and a backers list" width="640"></picture></a>
+
+<sub>[Sponsor this list](https://github.com/sponsors/mahimairaja) from $5 a month. The top monthly sponsor gets the headline spot, the next two get featured spots. Sponsors never change what goes in the list. [How it works](SPONSORS.md)</sub>
 
 </div>
 

@@ -27,9 +27,13 @@
 
 **ShipVoice：面向 LiveKit 语音智能体的开源工具包。** `pip install shipvoice` [![shipvoice on PyPI](https://img.shields.io/pypi/v/shipvoice?style=flat-square&label=shipvoice&color=79c0ff)](https://pypi.org/project/shipvoice/)
 
-<sub>赞助商</sub>
+<sub>赞助商 · 3 个 Logo 位已占 0 个</sub>
 
-这里可以放你的 Logo。每月 5 美元起[赞助本清单](https://github.com/sponsors/mahimairaja)；每月赞助金额最高者获得此位置。赞助不会影响清单收录内容。[了解规则](SPONSORS.md)
+**让正在构建语音智能体的开发者看到你的 Logo。**
+
+<a href="https://github.com/sponsors/mahimairaja"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsor-board-zh-dark.svg"><img src="docs/assets/sponsor-board-zh-light.svg" alt="赞助位：头条位、两个推荐位与支持者名单" width="640"></picture></a>
+
+<sub>每月 5 美元起[赞助本清单](https://github.com/sponsors/mahimairaja)。每月赞助金额最高者获得头条位，第 2、3 名获得推荐位。赞助不会影响清单收录内容。[了解规则](SPONSORS.md)</sub>
 
 </div>
 
