@@ -222,7 +222,7 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 | **Chatterbox** | Open source | Cloning + emotion control |
 
 <details>
-<summary><b>29 resources</b></summary>
+<summary><b>30 resources</b></summary>
 
 ### Commercial APIs
 
@@ -240,6 +240,7 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 - 🟢 [Speechify Text-to-Speech API (Simba 3.5)](https://docs.speechify.ai/build/guides/get-started/quickstart): Streaming TTS over HTTP; `simba-3.5` covers 48 languages under one model ID, Simba 3.2 and 3.0 add SSML and emotion control, and Simba 3.2 had a 106 ms median time to first audio on Coval's independent benchmark (September 2026).
 - 🟢 [Mistral Voxtral TTS 3](https://docs.mistral.ai/studio/audio/text-to-speech/overview): Voxtral Mini TTS 3 (October 2026) with voice cloning across 35+ languages at $13 per 1M characters; Mistral's voice agent SDK, built on LiveKit, pairs it with Voxtral realtime STT.
 - 🟢 [Mira TTS (Voice Infra by miraiminds)](https://docs.miraiminds.co/v2/tts-quickstart): TTS for Hindi, English, Hinglish, and seven more Indian languages on the OpenAI speech API, plus a streaming WebSocket with 8 kHz μ-law and A-law output for phone lines and a Pipecat plugin (`pipecat-mirai`).
+- 🟢 [60db Text-to-Speech](https://docs.60db.ai/features/text-to-speech): TTS API with 500+ voices in 30 languages and voice cloning; a paid service with 3,000 free credits a month.
 - 🟢 [Artificial Analysis: TTS leaderboard](https://artificialanalysis.ai/text-to-speech/models): ELO, price, and speed comparison covering Cartesia, ElevenLabs, Google, Inworld, Rime, Hume, and open-weights models.
 - 🟢 [Voice Arena TTS Leaderboard](https://voicearena.com/tts-leaderboard): Blind human-vote Elo for TTS models per language, with measured time to first audio and a real-time-only filter, so naturalness and speed can be read together.
 - 🟢 [Cekura TTS Benchmark](https://benchmarks.cekura.ai/text-to-speech): Tests 39 TTS models the way voice agents use them (104 agent sentences, text streamed word by word, a stop mid-sentence) for latency, stopping, reading accuracy, and estimated naturalness, with audio for every model; note the commercial author, a voice-agent testing vendor.
