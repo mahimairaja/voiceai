@@ -222,7 +222,7 @@
 | **Chatterbox** | 开源 | 克隆 + 情感控制 |
 
 <details>
-<summary><b>29 项资源</b></summary>
+<summary><b>30 项资源</b></summary>
 
 ### 商业 API
 
@@ -240,6 +240,7 @@
 - 🟢 [Speechify Text-to-Speech API（Simba 3.5）](https://docs.speechify.ai/build/guides/get-started/quickstart)：基于 HTTP 的流式 TTS；`simba-3.5` 以一个模型 ID 覆盖 48 种语言，Simba 3.2 与 3.0 支持 SSML 与情感控制，Simba 3.2 在 Coval 独立基准中首音频中位延迟为 106 ms（2026 年 9 月）。
 - 🟢 [Mistral Voxtral TTS 3](https://docs.mistral.ai/studio/audio/text-to-speech/overview)：Voxtral Mini TTS 3（2026 年 10 月）支持声音克隆，覆盖 35+ 种语言，价格为每 100 万字符 $13；Mistral 基于 LiveKit 的语音智能体 SDK 将其与 Voxtral 实时 STT 组合使用。
 - 🟢 [Mira TTS（Voice Infra by miraiminds）](https://docs.miraiminds.co/v2/tts-quickstart)：支持印地语、英语、Hinglish 及另外七种印度语言的 TTS，兼容 OpenAI 语音 API，另有流式 WebSocket，可输出适用于电话线路的 8 kHz μ-law 与 A-law 音频，并提供 Pipecat 插件（`pipecat-mirai`）。
+- 🟢 [60db Text-to-Speech](https://docs.60db.ai/features/text-to-speech)：支持 30 种语言、500+ 音色与语音克隆的 TTS API；付费服务，每月提供 3,000 免费额度。
 - 🟢 [Artificial Analysis：TTS 榜单](https://artificialanalysis.ai/text-to-speech/models)：ELO、价格与速度对比，含 Cartesia、ElevenLabs、Google、Inworld、Rime、Hume 与开放权重模型。
 - 🟢 [Voice Arena TTS Leaderboard](https://voicearena.com/tts-leaderboard)：按语言给出基于盲测人工投票的 TTS 模型 Elo，并附实测首音频时间与仅限实时模型的筛选，可同时比较自然度与速度。
 - 🟢 [Cekura TTS Benchmark](https://benchmarks.cekura.ai/text-to-speech)：按语音智能体的实际用法测试 39 个 TTS 模型（104 句智能体话术、逐词流式输入文本、句中打断），衡量延迟、停止、朗读准确率与估算的自然度，并提供每个模型的音频；注意作者为商业方，是一家语音智能体测试厂商。
