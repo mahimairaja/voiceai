@@ -362,7 +362,7 @@ The audio reaching your VAD and STT is often noisy, reverberant, or mixed with b
 WebRTC is the **default transport for voice agents** that don't run over the phone network. Understanding ICE, STUN, TURN, and SFU architecture is non-negotiable for production work.
 
 <details>
-<summary><b>10 resources</b></summary>
+<summary><b>11 resources</b></summary>
 
 - 🟢 [MDN WebRTC API](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API): Authoritative free reference for `RTCPeerConnection`, `getUserMedia`, and signaling.
 - 🟢 [MDN: Introduction to WebRTC Protocols](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Protocols): Beginner-friendly explanation of ICE, STUN, TURN, and SDP.
@@ -374,6 +374,7 @@ WebRTC is the **default transport for voice agents** that don't run over the pho
 - 🟢 [Agora: How WebRTC Works](https://www.agora.io/en/blog/how-does-webrtc-work/): Side-by-side WebRTC vs WebSockets walkthrough with signaling diagrams.
 - 🔴 [How OpenAI Delivers Low-Latency Voice AI at Scale](https://openai.com/index/delivering-low-latency-voice-ai-at-scale/): OpenAI's production WebRTC design, with a stateless edge relay and a stateful transceiver that owns ICE, DTLS, and SRTP so media runs in Kubernetes behind a small fixed UDP surface; note the commercial author.
 - 🔴 [OpenAI's WebRTC Problem (moq.dev)](https://moq.dev/blog/webrtc-is-the-problem/): Counterpoint from the Media over QUIC project arguing that WebRTC's multi-round-trip setup and aggressive packet dropping fit voice AI poorly, and sketching a MoQ alternative.
+- 🟡 [WebRTC Audio Lab (Arcmira)](https://arcmira.com/speech-glossary/signals/webrtc-audio): Interactive browser Web Audio simulator for packet loss, jitter, Opus in-band FEC, RED, and DTX backed by a 300-clip LibriSpeech benchmark; note the commercial author.
 
 </details>
 
