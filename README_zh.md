@@ -19,6 +19,24 @@
 
 </div>
 
+<div align="center">
+
+<sub>来自本清单维护者</sub>
+
+<a href="https://github.com/shipvoicekit/shipvoice"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/shipvoice-lockup-dark.svg"><img src="docs/assets/shipvoice-lockup-light.svg" alt="ShipVoice" height="40"></picture></a>
+
+**ShipVoice：面向 LiveKit 语音智能体的开源工具包。** `pip install shipvoice` [![shipvoice on PyPI](https://img.shields.io/pypi/v/shipvoice?style=flat-square&label=shipvoice&color=79c0ff)](https://pypi.org/project/shipvoice/)
+
+<sub>赞助商 · 3 个 Logo 位已占 0 个</sub>
+
+**让正在构建语音智能体的开发者看到你的 Logo。**
+
+<a href="https://github.com/sponsors/mahimairaja"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsor-board-zh-dark.svg"><img src="docs/assets/sponsor-board-zh-light.svg" alt="赞助位：头条位、两个推荐位与支持者名单" width="640"></picture></a>
+
+<sub>每月 5 美元起[赞助本清单](https://github.com/sponsors/mahimairaja)。每月赞助金额最高者获得头条位，第 2、3 名获得推荐位。赞助不会影响清单收录内容。[了解规则](SPONSORS.md)</sub>
+
+</div>
+
 语音智能体在不到三年里已从研究演示走进真实产品。**现代技术栈正收敛为一种清晰范式**：实时传输层（WebRTC 或电话网）、语音转文字 → 大语言模型 → 文字转语音的流式流水线，以及决定语音智能体何时开口的话轮模型。本清单的结构刻意贴近这一学习顺序：先打基础，再选框架，然后深入各组件与上线相关议题。
 
 学习类资源标注为 **🟢 入门**、**🟡 进阶** 或 **🔴 高阶**（第 17-20 节的博客、播客、社区与会议有意不作标注）。优先收录免费官方文档与厂商中立指南；**条目若存在商业背景会明确标注**。
@@ -43,7 +61,9 @@
 
 你正在读的 README 收录了本领域最好的免费资源，本书则是穿越这些资源的一条精选路径，融入了我在为技工、律师与移民顾问交付语音智能体过程中沉淀的模式。
 
-> _披露：本仓库由我维护，《Voice Agents Handbook》也由我撰写。免费样章（前言 + 第 1 章）见 [handbook.mahimai.ca](https://handbook.mahimai.ca)。_
+如果你在为客户运行语音智能体，我还在开发 **[ShipVoice Pro](https://shipvoice.dev/)**：基于 LiveKit Agents 的白标套件，让代理机构用每个客户自己的账号为其运行语音智能体，支持呼入电话、外呼活动、客户登录与按客户计费（一次性 $899；核心代码闭源）。
+
+> _披露：本仓库由我维护，《Voice Agents Handbook》由我撰写，ShipVoice Pro 也由我开发。免费样章（前言 + 第 1 章）见 [handbook.mahimai.ca](https://handbook.mahimai.ca)。_
 
 ---
 
