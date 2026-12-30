@@ -546,7 +546,7 @@ If you're shipping a voice agent in 2026, **disclosure and consent are no longer
 - 🟢 [Voice Cloning Ethics (CAMB.AI)](https://www.camb.ai/blog-post/voice-cloning-ethics-consent-deepfakes-responsible-ai-voice-use): Practical overview of consent frameworks, ELVIS Act, and EU AI Act.
 - 🟢 [What Is SynthID, and Why Is ElevenLabs Using It? (ElevenLabs Docs)](https://elevenlabs.io/docs/help-center/legal/audio-detector/what-is-synth-id-and-why-is-eleven-labs-using-it): ElevenLabs adopts Google DeepMind's inaudible SynthID watermark across generated audio and ships a free public Audio Detector.
 - 🟡 [NCLC: Top Six TCPA/Robocall Developments 2024/2025](https://library.nclc.org/article/top-six-tcparobocall-developments-20242025): Consumer-protection lens on what's actually being enforced.
-- 🟢 [AI Chatbot Disclosure Laws by State](https://aiagentsearch.ai/ai-chatbot-disclosure-laws-by-state.html): Table of US state laws on telling people they are dealing with an AI, each with its citation, effective date, and a link to the official text; covers chatbots in general, not voice only; note the commercial author.
+- 🟢 [AI Chatbot Disclosure Laws by State](https://aiagentsearch.ai/ai-chatbot-disclosure-laws-by-state.html): Table of US state laws on telling people they are dealing with an AI, each with its citation, effective date where available, and a link to the official text; covers chatbots in general, not voice only; note the commercial author.
 - 🟡 [Velma Deepfake Detect (Modulate)](https://www.modulate.ai/api/deepfake-detection-model): Synthetic voice detection API for batch and streaming audio; ranked first on Hugging Face's Speech Deepfake Arena; note the commercial author.
 
 </details>
