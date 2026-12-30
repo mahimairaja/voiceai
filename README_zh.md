@@ -411,7 +411,7 @@
 **选定一篇教程并做完再开下一篇**。语音智能体对「半成品流水线」极不宽容。
 
 <details>
-<summary><b>8 项资源</b></summary>
+<summary><b>9 项资源</b></summary>
 
 - 🟢 [Build Your First AI Voice Agent in Python（LiveKit）](https://livekit.com/blog/build-your-first-ai-voice-agent-python)：端到端 Python：流式、延迟与部署。
 - 🟡 [How to Build a Real-Time Voice Agent with Pipecat（AssemblyAI）](https://www.assemblyai.com/blog/building-a-voice-agent-with-pipecat)：偏生产：本地测试与 Pipecat Cloud 部署。
@@ -456,6 +456,7 @@
 - 🟡 [VoxCeleb（Oxford VGG）](https://www.robots.ox.ac.uk/~vgg/data/voxceleb/)：百万级「野外」语句，用于说话人识别与验证。
 - 🟡 [TurnBench](https://github.com/SesameAILabs/turnbench)：人工标注的话末与打断检测基准（2026 年 8 月），含 30 小时双声道测试集（154 段对话、106 位说话人）与 104 小时训练集，并对 14 个系统打分；数据仅限非商业用途。
 - 🟢 [Coval Voice AI Benchmarks](https://benchmarks.coval.ai/)：持续更新、可复现的 STT、TTS 与语音到语音延迟和准确率基准，使用类通话音频覆盖约 40 家提供商，代码开源；注意作者为商业机构。
+- 🟢 [AI 语音前台定价与集成基准数据集（386 家供应商，CC BY 4.0）](https://github.com/founden-bot/ai-receptionist-pricing)：附原始出处的开源 CSV 数据集与在线月费对比（覆盖 100/300/1,000 通话账单、免信用卡试用、HIPAA BAA、CRM 集成与同场景通话测试），由 [AIreceptionists.cc](https://aireceptionists.cc) 维护；注意作者为商业对比站点（部分收录供应商含联盟分成）。
 
 </details>
 
