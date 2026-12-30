@@ -532,7 +532,7 @@
 若在 2026 年对外发布语音智能体，**披露与同意已不再是可选项**。欧盟《人工智能法》Article 50 自 2026 年 8 月 2 日起适用，FCC 也已将 AI 语音认定为 TCPA 下的人工语音。
 
 <details>
-<summary><b>13 项资源</b></summary>
+<summary><b>14 项资源</b></summary>
 
 - 🟢 [FCC：AI-Generated Voices in Robocalls Illegal（2024 年 2 月）](https://www.fcc.gov/document/fcc-makes-ai-generated-voices-robocalls-illegal)：TCPA 里程碑裁定，美国语音智能体开发者应读。
 - 🟡 [FCC：Proposed AI-Generated Call Disclosure Rules（Federal Register，2024 年 9 月）](https://www.govinfo.gov/content/pkg/FR-2024-09-10/html/2024-19028.htm)：拟要求在每通电话开头说明使用了 AI；目前仍只是提案（FCC 监管议程将其下一步列为未定，截至 2026 年 12 月尚未发布最终规则），可提前准备，但不要当作现行法律引用。
@@ -546,6 +546,7 @@
 - 🟢 [Voice Cloning Ethics（CAMB.AI）](https://www.camb.ai/blog-post/voice-cloning-ethics-consent-deepfakes-responsible-ai-voice-use)：同意框架、ELVIS 法案与欧盟 AI 法的实践概览。
 - 🟢 [What Is SynthID, and Why Is ElevenLabs Using It?（ElevenLabs 文档）](https://elevenlabs.io/docs/help-center/legal/audio-detector/what-is-synth-id-and-why-is-eleven-labs-using-it)：ElevenLabs 在其生成音频中全面采用 Google DeepMind 的不可听 SynthID 水印，并推出免费公开的 Audio Detector。
 - 🟡 [NCLC：Top Six TCPA/Robocall Developments 2024/2025](https://library.nclc.org/article/top-six-tcparobocall-developments-20242025)：消费者保护视角看实际执法重点。
+- 🟢 [AI Chatbot Disclosure Laws by State](https://aiagentsearch.ai/ai-chatbot-disclosure-laws-by-state.html)：美国各州要求告知用户正在与 AI 交互的法律一览表，每条均附法条引用、生效日期与官方文本链接；涵盖各类聊天机器人，不限于语音；注意作者为商业机构。
 - 🟡 [Velma Deepfake Detect（Modulate）](https://www.modulate.ai/api/deepfake-detection-model)：面向批量与流式音频的合成语音检测 API，在 Hugging Face Speech Deepfake Arena 排名第一；注意作者为商业机构。
 
 </details>
