@@ -446,7 +446,7 @@ Clone these instead of writing boilerplate from scratch.
 You'll rarely train from scratch, but knowing **which dataset a model was trained on** explains its accents, languages, and failure modes.
 
 <details>
-<summary><b>8 resources</b></summary>
+<summary><b>9 resources</b></summary>
 
 - 🟢 [LibriSpeech ASR Corpus](https://www.openslr.org/12): ~1,000 hours of English audiobooks; nearly every ASR paper benchmarks against it.
 - 🟢 [Mozilla Common Voice](https://commonvoice.mozilla.org/): Crowdsourced multilingual dataset (295 languages in v27.0, CC0); the easiest legal way to fine-tune ASR.
@@ -456,6 +456,7 @@ You'll rarely train from scratch, but knowing **which dataset a model was traine
 - 🟡 [VoxCeleb (Oxford VGG)](https://www.robots.ox.ac.uk/~vgg/data/voxceleb/): Million-utterance "in the wild" dataset for speaker identification and verification.
 - 🟡 [TurnBench](https://github.com/SesameAILabs/turnbench): Hand-labeled benchmark for end-of-turn and interruption detection (August 2026), with a 30 h two-channel test set (154 conversations, 106 speakers) and a 104 h training set, scored across 14 systems; the data is non-commercial.
 - 🟢 [Coval Voice AI Benchmarks](https://benchmarks.coval.ai/): Continuously updated, reproducible STT, TTS, and speech-to-speech latency and accuracy benchmarks on call-like audio across about 40 providers, with open code; note the commercial author.
+- 🟢 [AI Receptionist Pricing & Integration Benchmark (386 Vendors, CC BY 4.0)](https://github.com/founden-bot/ai-receptionist-pricing): Source-cited CSV dataset and live monthly bill comparison (100/300/1,000 calls, no-card trials, HIPAA BAAs, CRM integrations, and same-caller handoff tests) maintained by [AIreceptionists.cc](https://aireceptionists.cc); note the commercial comparison site (affiliate-funded on some listed providers).
 
 </details>
 
