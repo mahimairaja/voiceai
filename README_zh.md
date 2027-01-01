@@ -287,7 +287,7 @@
 用户感知的「是否聪明」很大程度上取决于 **LLM 能多快开始输出第一个 token**。首 token 时延（TTFT）低于约 300 ms 会显著改变对话体感。
 
 <details>
-<summary><b>16 项资源</b></summary>
+<summary><b>21 项资源</b></summary>
 
 ### 低延迟推理
 
@@ -304,6 +304,14 @@
 - 🟡 [Speech-to-Speech Models in 2026: Three Architectural Bets（Krzysztof Sopyla）](https://ai.ksopyla.com/posts/voice-to-voice-models-2026-review/)：厂商中立对比全双工（Moshi）、近双工多模态（Qwen-Omni）与级联三种路线，附 FullDuplexBench 数据与取舍。
 - 🟢 [Artificial Analysis：Speech-to-Speech](https://artificialanalysis.ai/speech-to-speech)：独立榜单，其 Speech to Speech Index 对四部分等权计分：推理（Big Bench Audio）、客服通话中的智能体工具调用（τ-Voice 2.0）、盲测对战偏好以及对战任务成功率；对话动态（Full-Duplex-Bench）、延迟与价格另行列出。
 - 🟢 [Artificial Analysis：Speech Agent Arena](https://artificialanalysis.ai/speech-to-speech/arena)：真人分别与两个匿名的语音到语音模型或级联系统通话，完成同一任务（如点外卖）后选出更好的一方；给出偏好 Elo，并对需要调用工具的任务给出以正确工具调用结束的通话比例。
+### 决策模型
+
+- 🟢 [Decisions and guardrails（LiveKit 文档）](https://docs.livekit.io/agents/logic/decisions/)：介绍如何就通话内容向小模型提出是非、多选或评分问题，并根据答案拦截回复、引导回复或发起转接；注意作者为商业机构。
+- 🟡 [NVIDIA Nemotron 3.5 Decision 8B](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16)：开放权重（OpenMDW 1.1）的 8B 模型，一次前向计算即可返回选项、是非概率与评分；需要能容纳约 17 GB 权重的 NVIDIA GPU；注意作者为商业机构。
+- 🟡 [Strands Decider v2 E4B](https://huggingface.co/StrandsAgents/strands-decider-E4B-gemma4-v2-2611)：基于 Gemma 4 的 Apache-2.0 决策模型，为每个选项给出概率；作者建议使用一张 40 GB GPU，更小的 E2B 版本无需 GPU 也能运行。
+- 🟡 [MOBIUS-1 Flash（vLLM Semantic Router）](https://huggingface.co/vllm-sr/mobius-1-flash)：Apache-2.0 许可的 9B 模型（2026 年 12 月），读取一次文本即可回答多个问题；INT4 版本可放入 12 GB 显卡。
+- 🟡 [vela3.1-pico-150m（vLLM Semantic Router）](https://huggingface.co/vllm-sr/vela3.1-pico-150m)：Apache-2.0 许可、1.53 亿参数的模型，小到可在 CPU 上运行，能回答选择题与是非题，并识别 15 种语言中的个人数据。
+
 ### 面向语音智能体的提示与工具
 
 - 🟢 [OpenAI Voice Agents 指南](https://developers.openai.com/api/docs/guides/voice-agents)：对比 GPT-Live（全双工）、Realtime 会话与链式流水线，含提示与工具最佳实践。
