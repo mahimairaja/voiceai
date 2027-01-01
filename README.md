@@ -287,7 +287,7 @@ Pick **one streaming STT** and learn it deeply before shopping around. Deepgram,
 A voice agent's perceived intelligence is bounded by **how fast the LLM streams its first token**. Sub-300 ms TTFT changes the conversation feel entirely.
 
 <details>
-<summary><b>16 resources</b></summary>
+<summary><b>21 resources</b></summary>
 
 ### Low-latency inference
 
@@ -304,6 +304,14 @@ A voice agent's perceived intelligence is bounded by **how fast the LLM streams 
 - 🟡 [Speech-to-Speech Models in 2026: Three Architectural Bets (Krzysztof Sopyla)](https://ai.ksopyla.com/posts/voice-to-voice-models-2026-review/): Vendor-neutral comparison of full-duplex (Moshi), near-duplex multimodal (Qwen-Omni), and cascade approaches, with FullDuplexBench numbers and tradeoffs.
 - 🟢 [Artificial Analysis: Speech-to-Speech](https://artificialanalysis.ai/speech-to-speech): Independent leaderboard whose Speech to Speech Index weights four parts equally: reasoning (Big Bench Audio), agentic tool use on customer-service calls (τ-Voice 2.0), blind-arena preference, and arena task success; conversational dynamics (Full-Duplex-Bench), latency, and price are shown alongside.
 - 🟢 [Artificial Analysis: Speech Agent Arena](https://artificialanalysis.ai/speech-to-speech/arena): People complete the same task (such as ordering takeout) in live calls with two hidden speech-to-speech models or cascaded systems and pick one; reports preference Elo and, for tool-calling tasks, the share of calls that end in the correct tool call.
+### Decision models
+
+- 🟢 [Decisions and guardrails (LiveKit Docs)](https://docs.livekit.io/agents/logic/decisions/): How to ask a small model yes/no, multiple-choice, or score questions about the call, and let the answer block a reply, steer it, or start a transfer; note the commercial author.
+- 🟡 [NVIDIA Nemotron 3.5 Decision 8B](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16): Open-weight (OpenMDW 1.1) 8B model that returns choices, yes/no probabilities, and scores in one forward pass; needs an NVIDIA GPU with room for about 17 GB of weights; note the commercial author.
+- 🟡 [Strands Decider v2 E4B](https://huggingface.co/StrandsAgents/strands-decider-E4B-gemma4-v2-2611): Apache-2.0 decision model built on Gemma 4, with a probability for every option; the makers advise one 40 GB GPU, and the smaller E2B version can run without a GPU.
+- 🟡 [MOBIUS-1 Flash (vLLM Semantic Router)](https://huggingface.co/vllm-sr/mobius-1-flash): Apache-2.0 9B model (December 2026) that answers many questions about one text in a single read; the INT4 version fits a 12 GB graphics card.
+- 🟡 [vela3.1-pico-150m (vLLM Semantic Router)](https://huggingface.co/vllm-sr/vela3.1-pico-150m): Apache-2.0 model with 153M parameters, small enough for a CPU, that answers choice and yes/no questions and finds personal data in 15 languages.
+
 ### Voice-specific prompting and tools
 
 - 🟢 [OpenAI Voice Agents Guide](https://developers.openai.com/api/docs/guides/voice-agents): Compares GPT-Live (full duplex), Realtime sessions, and chained pipelines, with prompt and tool best practices.
